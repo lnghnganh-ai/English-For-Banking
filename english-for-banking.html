@@ -125,6 +125,9 @@ td.ex{font-family:var(--f-paper);color:var(--muted)}
 /* Exercise components */
 .chip{font-size:15px;font-weight:500;min-height:42px;padding:8px 14px;border-radius:99px;background:var(--surface)}
 .chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--fg)}
+.chip.good:disabled{opacity:1;background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.chip.bad:disabled{opacity:1;background:var(--pen-soft);border-color:var(--pen);color:var(--pen);font-weight:700}
+.badw{color:var(--pen)}
 .chip.used{text-decoration:line-through;opacity:.5}
 .reo{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line)}
 .reo .head{display:flex;gap:8px;align-items:baseline}
@@ -455,7 +458,7 @@ G20 | Nhóm 20 nền kinh tế lớn | G20 leaders discussed global economic sta
 const REO_RAW = `
 ## o1 | Giấy tờ & tài khoản (Topic 3–4)
 minimum / bank / one / for / account / The / balance / this / dollars. / hundred / is // The minimum balance for this bank account is one hundred dollars.
-this / teller / for / reference / keep / your / Please / and / future / records. / receipt / safely // Please keep this teller receipt safely for your future reference and records.
+this / teller / for / reference / keep / your / Please / and / future / records. / receipt / safely // Please keep this teller receipt safely for your future reference and records. || Please keep this teller receipt safely for your reference and future records.
 savings / you / on / A / account / money. / help / can / earn / interest / your // A savings account can help you earn interest on your money.
 debit card. / The / replacement / the / damaged / for / requested / a / customer // The customer requested a replacement for the damaged debit card.
 The / prepare / financial / end / at / accountant / balance sheet / of / must / the / the / the / year. // The accountant must prepare the balance sheet at the end of the financial year.
@@ -534,7 +537,7 @@ trade. / Letter / reduces / of / international / credit / payment / in / risk //
 flows / Operating / cash / reflect / core / business / activities. // Operating cash flows reflect core business activities.
 commercial / deposits / Retail / accept / banks / from / customers. / individual // Retail commercial banks accept deposits from individual customers.
 fluctuations. / Companies / hedge / exchange / against / foreign / rate // Companies hedge against foreign exchange rate fluctuations.
-balance / Assets / sheet. / equal / on / liabilities / equity / plus / a // Assets equal liabilities plus equity on a balance sheet.
+balance / Assets / sheet. / equal / on / liabilities / equity / plus / a // Assets equal liabilities plus equity on a balance sheet. || Assets equal equity plus liabilities on a balance sheet.
 the dividend. / The board / to / decided / retain / instead of / profits / paying // The board decided to retain profits instead of paying the dividend.
 a cash budget / Why / we / don't / prepare / first? // Why don't we prepare a cash budget first?
 ## o7 | Kinh tế vĩ mô & tổ chức (Topic 18–21)
@@ -851,14 +854,22 @@ function newReoAns(it) {
 }
 const reoText = (it, a) => a.pick.map(i => it.chunks[i]).join(' ');
 const reoOk = (it, a) => a.pick.length === it.chunks.length && it.ans.some(x => norm(x) === norm(reoText(it, a)));
+// Vị trí mảnh đầu tiên bị đặt sai (so với mọi đáp án được chấp nhận)
+function reoFirstWrong(it, a) {
+  const ans = it.ans.map(x => ' ' + norm(x) + ' ');
+  let txt = ' ';
+  for (let k = 0; k < a.pick.length; k++) { txt += norm(it.chunks[a.pick[k]]) + ' '; if (!ans.some(x => x.startsWith(txt))) return k; }
+  return a.pick.length;
+}
 function htmlReo(it, a, show, no) {
   const ok = show && reoOk(it, a), pool = a.order.filter(i => !a.pick.includes(i));
-  const chip = (i, on) => `<button class="chip${on ? ' on' : ''}" data-act="${on ? 'unpick' : 'pick'}" data-id="${it.id}" data-c="${i}"${show ? ' disabled' : ''}>${esc(it.chunks[i])}</button>`;
+  const bad = show && !ok ? reoFirstWrong(it, a) : -1;
+  const chip = (i, on) => `<button class="chip${on ? ' on' : ''}${on && bad >= 0 ? (a.pick.indexOf(i) >= bad ? ' bad' : ' good') : ''}" data-act="${on ? 'unpick' : 'pick'}" data-id="${it.id}" data-c="${i}"${show ? ' disabled' : ''}>${esc(it.chunks[i])}</button>`;
   return `<div class="reo${show ? (ok ? ' is-ok' : ' is-bad') : ''}">
     ${no ? `<div class="head"><span class="qno">${no}.</span><span class="muted small">${esc(it.chunks.join(' / '))}</span></div>` : ''}
     <div class="line" aria-label="Câu bạn đang ghép">${a.pick.length ? a.pick.map(i => chip(i, true)).join('') : '<span class="muted small">Bấm lần lượt các mảnh bên dưới để ghép câu. Bấm vào mảnh đã chọn để bỏ ra.</span>'}</div>
     ${pool.length ? `<div class="pool">${pool.map(i => chip(i, false)).join('')}</div>` : ''}
-    ${show ? (ok ? `<p class="fb good">Chính xác: ${esc(reoText(it, a))}</p>` : `<p class="fb badc">Bạn ghép: ${esc(reoText(it, a) || '(chưa làm)')}</p><p class="fb">Đáp án: <b>${esc(it.ans[0])}</b>${it.ans.length > 1 ? ` <span class="muted">(chấp nhận: ${esc(it.ans.slice(1).join(' / '))})</span>` : ''}</p>`) : ''}
+    ${show ? (ok ? `<p class="fb good">Chính xác: ${esc(reoText(it, a))}</p>` : `<p class="fb badc">Bạn ghép: ${esc(reoText(it, a) || '(chưa làm)')}</p>${bad >= a.pick.length ? `<p class="fb">Bạn chưa ghép hết các mảnh.</p>` : a.pick.length ? `<p class="fb">${bad > 0 ? `Đúng đến “${esc(it.chunks[a.pick[bad - 1]])}”, ` : ''}bắt đầu sai từ mảnh <b class="badw">“${esc(it.chunks[a.pick[bad]] ?? '')}”</b> (các mảnh tô đỏ).</p>` : ''}<p class="fb">Đáp án: <b>${esc(it.ans[0])}</b>${it.ans.length > 1 ? ` <span class="muted">(chấp nhận: ${esc(it.ans.slice(1).join(' / '))})</span>` : ''}</p>`) : ''}
   </div>`;
 }
 

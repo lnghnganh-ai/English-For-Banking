@@ -125,6 +125,9 @@ td.ex{font-family:var(--f-paper);color:var(--muted)}
 /* Exercise components */
 .chip{font-size:15px;font-weight:500;min-height:42px;padding:8px 14px;border-radius:99px;background:var(--surface)}
 .chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--fg)}
+.chip.good:disabled{opacity:1;background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.chip.bad:disabled{opacity:1;background:var(--pen-soft);border-color:var(--pen);color:var(--pen);font-weight:700}
+.badw{color:var(--pen)}
 .chip.used{text-decoration:line-through;opacity:.5}
 .reo{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line)}
 .reo .head{display:flex;gap:8px;align-items:baseline}

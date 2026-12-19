@@ -253,7 +253,7 @@ G20 | Nhóm 20 nền kinh tế lớn | G20 leaders discussed global economic sta
 const REO_RAW = `
 ## o1 | Giấy tờ & tài khoản (Topic 3–4)
 minimum / bank / one / for / account / The / balance / this / dollars. / hundred / is // The minimum balance for this bank account is one hundred dollars.
-this / teller / for / reference / keep / your / Please / and / future / records. / receipt / safely // Please keep this teller receipt safely for your future reference and records.
+this / teller / for / reference / keep / your / Please / and / future / records. / receipt / safely // Please keep this teller receipt safely for your future reference and records. || Please keep this teller receipt safely for your reference and future records.
 savings / you / on / A / account / money. / help / can / earn / interest / your // A savings account can help you earn interest on your money.
 debit card. / The / replacement / the / damaged / for / requested / a / customer // The customer requested a replacement for the damaged debit card.
 The / prepare / financial / end / at / accountant / balance sheet / of / must / the / the / the / year. // The accountant must prepare the balance sheet at the end of the financial year.
@@ -332,7 +332,7 @@ trade. / Letter / reduces / of / international / credit / payment / in / risk //
 flows / Operating / cash / reflect / core / business / activities. // Operating cash flows reflect core business activities.
 commercial / deposits / Retail / accept / banks / from / customers. / individual // Retail commercial banks accept deposits from individual customers.
 fluctuations. / Companies / hedge / exchange / against / foreign / rate // Companies hedge against foreign exchange rate fluctuations.
-balance / Assets / sheet. / equal / on / liabilities / equity / plus / a // Assets equal liabilities plus equity on a balance sheet.
+balance / Assets / sheet. / equal / on / liabilities / equity / plus / a // Assets equal liabilities plus equity on a balance sheet. || Assets equal equity plus liabilities on a balance sheet.
 the dividend. / The board / to / decided / retain / instead of / profits / paying // The board decided to retain profits instead of paying the dividend.
 a cash budget / Why / we / don't / prepare / first? // Why don't we prepare a cash budget first?
 ## o7 | Kinh tế vĩ mô & tổ chức (Topic 18–21)

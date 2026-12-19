@@ -118,14 +118,22 @@ function newReoAns(it) {
 }
 const reoText = (it, a) => a.pick.map(i => it.chunks[i]).join(' ');
 const reoOk = (it, a) => a.pick.length === it.chunks.length && it.ans.some(x => norm(x) === norm(reoText(it, a)));
+// Vị trí mảnh đầu tiên bị đặt sai (so với mọi đáp án được chấp nhận)
+function reoFirstWrong(it, a) {
+  const ans = it.ans.map(x => ' ' + norm(x) + ' ');
+  let txt = ' ';
+  for (let k = 0; k < a.pick.length; k++) { txt += norm(it.chunks[a.pick[k]]) + ' '; if (!ans.some(x => x.startsWith(txt))) return k; }
+  return a.pick.length;
+}
 function htmlReo(it, a, show, no) {
   const ok = show && reoOk(it, a), pool = a.order.filter(i => !a.pick.includes(i));
-  const chip = (i, on) => `<button class="chip${on ? ' on' : ''}" data-act="${on ? 'unpick' : 'pick'}" data-id="${it.id}" data-c="${i}"${show ? ' disabled' : ''}>${esc(it.chunks[i])}</button>`;
+  const bad = show && !ok ? reoFirstWrong(it, a) : -1;
+  const chip = (i, on) => `<button class="chip${on ? ' on' : ''}${on && bad >= 0 ? (a.pick.indexOf(i) >= bad ? ' bad' : ' good') : ''}" data-act="${on ? 'unpick' : 'pick'}" data-id="${it.id}" data-c="${i}"${show ? ' disabled' : ''}>${esc(it.chunks[i])}</button>`;
   return `<div class="reo${show ? (ok ? ' is-ok' : ' is-bad') : ''}">
     ${no ? `<div class="head"><span class="qno">${no}.</span><span class="muted small">${esc(it.chunks.join(' / '))}</span></div>` : ''}
     <div class="line" aria-label="Câu bạn đang ghép">${a.pick.length ? a.pick.map(i => chip(i, true)).join('') : '<span class="muted small">Bấm lần lượt các mảnh bên dưới để ghép câu. Bấm vào mảnh đã chọn để bỏ ra.</span>'}</div>
     ${pool.length ? `<div class="pool">${pool.map(i => chip(i, false)).join('')}</div>` : ''}
-    ${show ? (ok ? `<p class="fb good">Chính xác: ${esc(reoText(it, a))}</p>` : `<p class="fb badc">Bạn ghép: ${esc(reoText(it, a) || '(chưa làm)')}</p><p class="fb">Đáp án: <b>${esc(it.ans[0])}</b>${it.ans.length > 1 ? ` <span class="muted">(chấp nhận: ${esc(it.ans.slice(1).join(' / '))})</span>` : ''}</p>`) : ''}
+    ${show ? (ok ? `<p class="fb good">Chính xác: ${esc(reoText(it, a))}</p>` : `<p class="fb badc">Bạn ghép: ${esc(reoText(it, a) || '(chưa làm)')}</p>${bad >= a.pick.length ? `<p class="fb">Bạn chưa ghép hết các mảnh.</p>` : a.pick.length ? `<p class="fb">${bad > 0 ? `Đúng đến “${esc(it.chunks[a.pick[bad - 1]])}”, ` : ''}bắt đầu sai từ mảnh <b class="badw">“${esc(it.chunks[a.pick[bad]] ?? '')}”</b> (các mảnh tô đỏ).</p>` : ''}<p class="fb">Đáp án: <b>${esc(it.ans[0])}</b>${it.ans.length > 1 ? ` <span class="muted">(chấp nhận: ${esc(it.ans.slice(1).join(' / '))})</span>` : ''}</p>`) : ''}
   </div>`;
 }
 
