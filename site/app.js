@@ -56,15 +56,28 @@ REO.forEach(x => IDX[x.id] = {type: 'reorder', x});
 GAPS.forEach(x => IDX[x.id] = {type: 'gap', x});
 READS.forEach(x => IDX[x.id] = {type: 'reading', x});
 MATCH.forEach(x => IDX[x.id] = {type: 'match', x});
+/* Trắc nghiệm A–D: bộ Review Topics của lớp + các bộ GV soạn theo topic */
+const MCQSETS = [{id: 'q-rev', tp: null, title: 'Review Topics (đề ôn của lớp)', src: 'Đề ôn của lớp', qs: MCQ.map(([q, opts, ans]) => ({q, opts, ans}))}];
+{
+  let cs = null;
+  for (const l of MCQ_RAW.trim().split('\n')) {
+    const s = l.trim(); if (!s) continue;
+    if (s.startsWith('## ')) { const [k, t] = s.slice(3).split('|').map(x => x.trim()); cs = {id: 'q-' + k, tp: k, title: (TMAP[k] ? TMAP[k].src + ' · ' : '') + t, src: 'GV soạn', qs: []}; MCQSETS.push(cs); continue; }
+    const [q, right, ...ds] = s.split('|').map(x => x.trim());
+    const opts = sshuffle([right, ...ds], q); cs.qs.push({q, opts, ans: opts.indexOf(right)});
+  }
+}
+MCQSETS.forEach(x => IDX[x.id] = {type: 'mcq', x});
 
 const TYPES = {
   vocab: {name: 'Từ vựng', hash: 'vocab', c: 5},
+  mcq: {name: 'Trắc nghiệm A–D', hash: 'mcq', c: 2, list: MCQSETS},
   reorder: {name: 'Sắp xếp câu', hash: 'reorder', c: 1, list: REO},
   gap: {name: 'Điền từ vào đoạn văn', hash: 'gapfill', c: 2, list: GAPS},
   reading: {name: 'Reading True/False', hash: 'reading', c: 3, list: READS},
   match: {name: 'Matching responses', hash: 'matching', c: 4, list: MATCH},
 };
-const SKILLS = ['reorder', 'gap', 'reading', 'match'];
+const SKILLS = ['mcq', 'reorder', 'gap', 'reading', 'match'];
 
 /* ---------- lưu tiến độ (chỉ trên trình duyệt này) ---------- */
 const DEF = () => ({v: {}, it: {}, sk: {}, mist: {}, exams: [], examDate: '', cur: null, log: {}});
@@ -92,8 +105,8 @@ function gradeWord(t, good) {
 const level = t => { const c = S.v[t]; if (!c) return ['Mới', '']; if (c.b >= 4) return ['Đã thuộc', 'ok']; if (c.b === 0) return ['Cần ôn', 'bad']; return ['Đang học · mức ' + c.b, '']; };
 
 /* ---------- trạng thái giao diện ---------- */
-const UI = {vocab: {tab: 'cards', tp: 'all', fc: null, qz: null, qm: 'en', q: ''}, reorder: null, gap: null, reading: null, match: null, confirm: false, lastGap: null};
-const ROUTES = [['home', 'Tổng quan'], ['vocab', 'Từ vựng'], ['reorder', 'Sắp xếp câu'], ['gapfill', 'Điền từ'], ['reading', 'Reading T/F'], ['matching', 'Matching'], ['exam', 'Thi thử'], ['mistakes', 'Sổ lỗi']];
+const UI = {vocab: {tab: 'cards', tp: 'all', fc: null, qz: null, qm: 'en', q: ''}, reorder: null, mcq: null, gap: null, reading: null, match: null, confirm: false, lastGap: null};
+const ROUTES = [['home', 'Tổng quan'], ['vocab', 'Từ vựng'], ['mcq', 'Trắc nghiệm'], ['reorder', 'Sắp xếp câu'], ['gapfill', 'Điền từ'], ['reading', 'Reading T/F'], ['matching', 'Matching'], ['exam', 'Thi thử'], ['mistakes', 'Sổ lỗi']];
 let cur = '', timer = 0;
 const rr = () => render(true);
 function render(keep) {
@@ -186,6 +199,7 @@ function compClick(e, getA, after) {
   const b = e.target.closest('[data-act]'); if (!b) return false;
   const {act, id} = b.dataset;
   if (act === 'pick' || act === 'unpick') { const a = getA(id), c = +b.dataset.c; if (act === 'pick') a.pick.push(c); else a.pick.splice(a.pick.indexOf(c), 1); after(); return true; }
+  if (act === 'mc') { getA(id)[+b.dataset.i] = +b.dataset.v; after(); return true; }
   if (act === 'tf') { getA(id)[+b.dataset.i] = b.dataset.v === '1'; after(); return true; }
   if (act === 'gchip') {
     const nx = gapChip(IDX[id].x, b.dataset.w, getA(id)); after();
@@ -245,7 +259,7 @@ function vHome(el) {
   <section class="hero">
     <div>
       <h1>Ôn thi English for Banking &amp; Finance</h1>
-      <p class="lead">${VOC.length} thuật ngữ theo topic, ${REO.length} câu sắp xếp, ${GAPS.length} đoạn điền từ, ${READS.length} bài Reading, ${MATCH.length} bộ Matching và đề thi thử chấm điểm tự động.</p>
+      <p class="lead">${VOC.length} thuật ngữ theo topic, ${MCQSETS.reduce((s, x) => s + x.qs.length, 0)} câu trắc nghiệm A–D, ${REO.length} câu sắp xếp, ${GAPS.length} đoạn điền từ, ${READS.length} bài Reading, ${MATCH.length} bộ Matching và đề thi thử chấm điểm tự động.</p>
       <div class="count">
         ${days !== null ? `<div><div class="big">${days >= 0 ? days : 0}</div><div class="small">${days > 0 ? 'ngày nữa thi' : days === 0 ? 'Hôm nay thi, chúc bạn may mắn!' : 'đã qua ngày thi'}</div></div>` : ''}
         <label class="sel">Ngày thi <input type="date" id="exam-date" value="${esc(S.examDate)}"></label>
@@ -308,7 +322,10 @@ function fcHTML() {
 function qzBuild() {
   const u = UI.vocab, m = u.qm;
   let qs;
-  if (m === 'def') qs = shuffle(MCQ).slice(0, batchN()).map(([t, o, a]) => ({text: t, opts: o, ans: a, paper: true}));
+  if (m === 'def') {
+    const all = MCQSETS.flatMap(s => s.qs.map(q => ({...q, tp: s.tp}))), p = all.filter(q => u.tp === 'all' || q.tp === u.tp);
+    qs = shuffle(p.length ? p : all).slice(0, batchN()).map(q => ({text: q.q, opts: q.opts, ans: q.ans, paper: true}));
+  }
   else {
     let pool = vocPool(); const big = pool.length >= 6 ? pool : VOC;
     qs = shuffle(pool).slice(0, batchN()).map(v => {
@@ -328,7 +345,7 @@ function qzBuild() {
 }
 function qzHTML() {
   const u = UI.vocab; if (!u.qz) qzBuild();
-  const z = u.qz, modes = [['en', 'Từ → nghĩa'], ['vi', 'Nghĩa → từ'], ['cl', 'Điền vào câu ví dụ'], ['def', 'Câu hỏi định nghĩa (Review Topics)']];
+  const z = u.qz, modes = [['en', 'Từ → nghĩa'], ['vi', 'Nghĩa → từ'], ['cl', 'Điền vào câu ví dụ'], ['def', 'Câu hỏi định nghĩa A–D']];
   const sel = `<label class="sel">Kiểu câu hỏi <select id="qz-mode">${modes.map(([k, l]) => `<option value="${k}"${u.qm === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label>`;
   if (z.i >= z.qs.length) return `${sel}<div class="panel stack"><h2>Kết quả: ${z.ok}/${z.qs.length}</h2>
     <p>${z.ok === z.qs.length ? 'Tuyệt vời, không sai câu nào.' : z.ok >= z.qs.length * .8 ? 'Tốt lắm. Xem lại vài từ sai bên dưới nhé.' : 'Cần ôn thêm. Các từ sai đã được đưa về hàng "Cần ôn" trong Thẻ ghi nhớ.'}</p>
@@ -452,12 +469,21 @@ function vReorder(el) {
 }
 
 /* ---------- ĐIỀN TỪ / READING / MATCHING (luyện tập) ---------- */
+const gradeMcq = (m, a) => m.qs.filter((q, i) => a[i] === q.ans).length;
+function htmlMcq(m, a, show, start = 1) {
+  return `<ol class="mq" start="${start}">${m.qs.map((q, i) => {
+    const v = a[i], st = show ? (v === q.ans ? ' class="ok"' : ' class="bad"') : '';
+    const right = q.opts[q.ans], vm = VMAP.get(right.toLowerCase().replace(/^(a|an) /, ''));
+    return `<li${st}><p class="qtext paper">${esc(q.q)}</p><div class="opts">${q.opts.map((o, j) => `<button data-act="mc" data-id="${m.id}" data-i="${i}" data-v="${j}" aria-pressed="${v === j}"${show ? ' disabled' : ''} class="${show && j === q.ans ? 'right' : show && j === v ? 'wrong' : ''}">${LET[j]}. ${esc(o)}</button>`).join('')}</div>${show ? `<p class="why"><b>${v === q.ans ? 'Đúng' : v === undefined ? 'Chưa làm' : 'Sai'}</b> · Đáp án ${LET[q.ans]}. ${esc(right)}${vm ? ` – ${esc(vm.vi)}` : ''}</p>` : ''}</li>`;
+  }).join('')}</ol>`;
+}
 const PR = {
+  mcq: {h1: 'Trắc nghiệm từ vựng (A–D)', list: MCQSETS, html: htmlMcq, grade: (x, a) => [gradeMcq(x, a), x.qs.length], instr: 'Choose the best word from A, B, C and D.', meta: x => `${x.qs.length} câu · ${x.src}`, help: 'Bấm chọn một phương án cho mỗi câu, làm xong cả bộ rồi bấm Nộp để xem đáp án và nghĩa của từ.'},
   gap: {h1: 'Điền từ vào đoạn văn', list: GAPS, html: htmlGap, grade: (x, a) => [gradeGap(x, a), x.blanks.length], instr: 'Read the text and fill in the blanks with the correct words from the box. There are three extra words.', meta: x => `${x.blanks.length} chỗ trống · ${x.src}`, help: 'Bấm một từ trong hộp để điền vào chỗ trống đang chọn, hoặc gõ trực tiếp. Bấm lại từ đã dùng để gỡ ra.'},
   reading: {h1: 'Reading True / False', list: READS, html: htmlRead, grade: (x, a) => [gradeRead(x, a), x.qs.length], instr: 'Read the passage and decide if the statements are True (T) or False (F).', meta: x => `${x.qs.length} câu · GV soạn`, help: ''},
   match: {h1: 'Matching responses', list: MATCH, html: htmlMatch, grade: (x, a) => [gradeMatch(x, a), x.pairs.length], instr: 'Match each question, request, offer or suggestion (1–7) with the most appropriate response (A–G). Use each response ONCE only.', meta: x => `${x.pairs.length} cặp · ${x.fixed ? 'Đề ôn của lớp' : 'GV soạn'}`, help: ''},
 };
-const TIPKEY = {gap: 'gap', reading: 'reading', match: 'match'};
+const TIPKEY = {mcq: 'mcq', gap: 'gap', reading: 'reading', match: 'match'};
 function vPractice(el, type) {
   const c = PR[type], u = UI[type];
   if (!u) {
@@ -626,7 +652,7 @@ function vMist(el) {
   el.oninput = el.onchange = null;
 }
 
-const V = {home: vHome, vocab: vVocab, reorder: vReorder, gapfill: el => vPractice(el, 'gap'), reading: el => vPractice(el, 'reading'), matching: el => vPractice(el, 'match'), exam: vExam, mistakes: vMist};
+const V = {home: vHome, vocab: vVocab, mcq: el => vPractice(el, 'mcq'), reorder: vReorder, gapfill: el => vPractice(el, 'gap'), reading: el => vPractice(el, 'reading'), matching: el => vPractice(el, 'match'), exam: vExam, mistakes: vMist};
 addEventListener('resize', () => document.documentElement.style.setProperty('--hdr', $('header.top').offsetHeight + 'px'));
 render();
 }

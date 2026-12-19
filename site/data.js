@@ -518,11 +518,162 @@ const MCQ = [
  ["___ is the illegal process of hiding the origin of criminal money through complex transfers.",["Insider trading","Phishing","Money laundering","Hedging"],2],
 ];
 
+/* Trắc nghiệm A–D do GV soạn theo mẫu Review Topics.
+   Mỗi dòng: câu hỏi | ĐÁP ÁN ĐÚNG | phương án nhiễu | phương án nhiễu | phương án nhiễu
+   (thứ tự A–D được trộn khi hiển thị). "## khóa | tên" = mã topic trong VOC_RAW. */
+const MCQ_RAW = `
+## t1 | Tiền tệ & ngoại hối
+In the quotation EUR/USD = 1.0850, the euro is the ___. | base currency | quote currency | spread | exchange rate
+In the quotation EUR/USD = 1.0850, the US dollar, in which the price is expressed, is the ___. | quote currency | base currency | foreign currency | legal tender
+The price at which a dealer is willing to buy the base currency is the ___. | bid price | ask price | spread | exchange rate
+The price at which a dealer is willing to sell the base currency is the ___. | ask price | bid price | yield | principal
+The difference between the ask price and the bid price, which is the dealer's profit margin, is called the ___. | spread | surplus | dividend | interest
+A customer pays $20 for a $17 item. The $3 the cashier gives back is the ___. | change | balance | cash | deposit
+The value of one currency expressed in terms of another currency is the ___. | exchange rate | interest rate | consumer price index | yield
+A Vietnamese tourist buys euros before travelling to France. For her, euros are a ___. | foreign currency | base currency | legal tender | commodity
+Money that people working abroad send back to their families at home is called ___. | remittance | dividend | pension | collateral
+A written order telling a bank to pay a specific sum from the writer's account to another person is a ___. | check | deposit slip | account statement | letter of credit
+## t3 | Giấy tờ & tài khoản ngân hàng
+The form a customer fills in when putting money into an account is a ___. | deposit slip | withdrawal form | account statement | balance sheet
+A customer who wants to take money out of her account at the counter must complete a ___. | withdrawal form | deposit slip | account application form | teller receipt
+The document a teller gives a customer as proof that a transaction has been made is a ___. | teller receipt | account statement | cashier's check | checkbook
+A check issued and guaranteed by the bank itself, drawn on the bank's own funds, is a ___. | cashier's check | returned check | customer's register | standing order
+An instruction to the bank to pay the same fixed amount to the same person on a regular date, such as monthly rent, is a ___. | standing order | direct debit | direct deposit | overdraft
+An arrangement that allows a company, such as an electricity supplier, to take varying amounts from your account each month is a ___. | direct debit | standing order | direct deposit | deposit slip
+When an employer pays salaries electronically straight into employees' bank accounts, this is called ___. | direct deposit | direct debit | remittance | standing order
+The lowest amount of money a customer must keep in an account to avoid a fee is the ___. | minimum balance | average balance | spread | principal
+A card that takes money directly from the customer's account each time he pays for something is a ___. | debit card | checkbook | cashier's check | teller receipt
+An account mainly used for everyday payments, receiving salary and paying bills, usually with little interest, is a ___ account. | current | savings | time deposit | mortgage
+A monthly charge that some banks take simply for keeping an account open is a ___. | maintenance fee | loan origination fee | early payoff penalty | closing cost
+A person who puts money into a bank account is a ___. | depositor | borrower | lender | contractor
+The regular income a person receives after retiring from work is a ___. | pension | dividend | remittance | yield
+## t4 | Vay vốn & thế chấp
+A check that the bank refuses to pay because the account does not have enough money is a ___. | returned check | cashier's check | deposit slip | standing order
+The abbreviation NSF on a bank notice means that the account had ___. | non-sufficient funds | no standing fees | new savings funds | net surplus funds
+A loan used specifically to buy a car is an ___. | auto loan | mortgage | overdraft | performance bond
+The original amount of money borrowed, not including interest, is the ___. | principal | interest | down payment | yield
+The length of time over which a loan must be repaid is its ___. | term | spread | balance | margin
+A fee charged when a borrower repays a loan before the agreed date is an ___. | early payoff penalty | loan origination fee | maintenance fee | overdraft fee
+The part of the purchase price a home buyer pays in cash at the start, before borrowing the rest, is the ___. | down payment | closing costs | principal | collateral
+Fees such as legal charges and appraisal fees paid when a property purchase is completed are ___. | closing costs | overheads | down payments | dividends
+A person or institution that provides money to a borrower is a ___. | lender | depositor | shareholder | contractor
+A loan for any personal purpose, such as education or travel, usually without collateral, is a ___. | personal loan | mortgage | auto loan | secured loan
+Taking more money out of a current account than there is in it creates an ___. | overdraft | surplus | dividend | appraisal
+## t5 | Thế chấp & các loại ngân hàng
+When a borrower stops making mortgage payments, the lender may ___ and take the property. | foreclose | refinance | amortize | underwrite
+An interest rate that stays the same for the whole term of the loan is a ___. | fixed rate | adjustable rate | spot exchange rate | yield
+An interest rate that can go up or down with market conditions is an ___. | adjustable rate | fixed rate | exchange rate | average balance
+Taking out a new loan at a lower interest rate to pay off an existing loan is to ___. | refinance | foreclose | default | bail out
+Insurance that protects the lender if a borrower with a small down payment fails to repay is ___. | mortgage insurance | deposit insurance | performance bond | letter of credit
+Fees paid upfront at closing in order to reduce the mortgage interest rate are called ___. | points | spreads | dividends | yields
+Paying off a loan gradually through regular payments of principal and interest is to ___ it. | amortize | foreclose | indict | curb
+A professional estimate of a property's market value is an ___. | appraisal | acquisition | allowance | overdraft
+A fee charged by the lender for processing a new loan application is a ___. | loan origination fee | maintenance fee | collection cost | early payoff penalty
+In the UK, a financial institution owned by its members that mainly provides savings accounts and mortgages is a ___. | building society | investment bank | stock market | central bank
+A bank that serves ordinary consumers and small businesses is a ___. | retail bank | investment bank | merchant bank | reserve bank
+If you have spent more than the money in your account, your account is ___. | in the red | in the black | in surplus | in credit
+When a bank takes money out of your account to pay for a purchase, it ___ your account. | debits | credits | deposits | remunerates
+## t8 | Dịch vụ & tổ chức ngân hàng
+When two companies agree to combine into a single company, this is a ___. | merger | takeover bid | default | layoff
+An offer by one company to buy enough shares to gain control of another company is a ___. | takeover bid | merger | IPO | dividend
+A loan that is backed by an asset such as a house or a car is a ___. | secured loan | personal loan | overdraft | demand deposit
+A guarantee from a bank that compensates the client if a contractor fails to finish the work is a ___. | performance bond | letter of credit | mortgage | standing order
+A company or person hired to carry out building work under a contract is a ___. | contractor | depositor | shareholder | analyst
+Money deposited for a fixed period, usually earning a higher interest rate, is a ___. | time deposit | demand deposit | current account | direct deposit
+The income return on an investment, such as the interest paid on a bond, is its ___. | yield | principal | spread | overhead
+A bank judges whether a borrower has enough income to make the monthly payments by assessing his repayment ___. | capacity | collateral | volatility | yield
+A borrower with a good credit history who is likely to repay on time is ___. | creditworthy | risky | sluggish | susceptible
+To call the bank and ask about its current mortgage rates is to ___ about them. | inquire | repay | indict | curb
+A savings and loan institution that provides home loans to local residents is a ___. | thrift | merchant bank | stock market | monetary authority
+A savings bank that is owned by its depositors rather than by shareholders is a ___. | mutual savings bank | investment bank | retail bank | reserve bank
+A company linked to a bank that buys and sells stocks and bonds for customers is a ___. | securities affiliate | building society | thrift | credit union
+## t9 | Đầu tư & ngân hàng trung ương
+The right of shareholders to vote on important company decisions is called ___. | voting rights | human rights | dividends | underwriting
+An investor who prefers safe, low-risk investments is described as ___. | conservative | risky | hasty | drastic
+The purchase of one company by another company is an ___. | acquisition | IPO | foreclosure | remittance
+A person whose job is to study financial data and predict market trends is an ___. | analyst | depositor | contractor | borrower
+The department of a bank that buys and sells shares on behalf of its clients is the ___. | brokerage department | human resources department | marketing department | customer service department
+A company that sells new shares to the public in order to raise capital is said to ___. | issue shares | bail out | foreclose | amortize
+The total amount of money available in an economy at a particular time is the ___. | money supply | monetary authority | legal tender | reserve requirement
+Currency that has value because the government declares it so, not because it is backed by gold, is ___. | fiat money | commodity money | a bond | a security
+Banknotes and coins that must be accepted by law when settling debts are ___. | legal tender | securities | collateral | commodities
+The exclusive right to supply a product, such as the central bank's right to issue banknotes, is a ___. | monopoly | merger | acquisition | surplus
+The amount of banknotes and coins being used by the public at a given time is the ___. | currency in circulation | reserve requirement | accessible funds | retained profits
+Money in an account that a customer can withdraw and use immediately is ___. | accessible funds | a time deposit | collateral | retained profits
+When the central bank pays interest to commercial banks on the reserves they hold, it ___ them. | remunerates | indicts | curbs | debits
+A government that introduces measures to limit rising prices is trying to ___ inflation. | curb | back | trade | yield
+When the government agrees to guarantee a company's loans, it ___ the loans. | backs | curbs | indicts | defaults on
+Independent supervision of banks by the authorities to make sure they follow the rules is regulatory ___. | oversight | overhead | overproduction | overdraft
+## t10 | Rủi ro & tội phạm tài chính
+Prosecutors formally accuse a bank manager of a serious crime. They ___ him. | indict | remunerate | bail out | underwrite
+A sudden and extreme change in lending policy is a ___ change. | drastic | conservative | sustainable | coincident
+The risk of loss from failed systems, processes or people, such as an IT breakdown, is ___. | operational risk | credit risk | market risk | liquidity risk
+The risk that a bank treats customers unfairly or sells them unsuitable products is ___. | conduct risk | market risk | credit risk | liquidity risk
+The risk of losses caused by changes in interest rates, exchange rates or share prices is ___. | market risk | operational risk | conduct risk | credit risk
+Giving money to a public official to gain an unfair advantage is an example of ___. | corruption | phishing | hedging | underwriting
+Deceiving people in order to obtain money illegally, for example by falsifying accounts, is ___. | fraud | yield | liquidity | default
+Failing to make the required payments on a loan is to ___. | default | refinance | repay | amortize
+How quickly and easily an asset can be converted into cash without losing value is its ___. | liquidity | solvency | volatility | elasticity
+A company's ability to pay all of its long-term debts is its ___. | solvency | liquidity | volatility | elasticity
+Using forward contracts to protect a business against losses from exchange rate changes is ___. | hedging | phishing | trading | budgeting
+Illegal activities such as fraud, money laundering and corruption in the financial sector are known as ___. | financial crime | market risk | monetary policy | price stability
+## t11 | Khủng hoảng & thị trường
+A collection of different investments held by a person or an institution is a ___. | portfolio | commodity | dividend | budget
+A raw material such as oil, coffee or gold that is bought and sold in large quantities is a ___. | commodity | security | dividend | liability
+A tradable financial asset such as a share or a bond is a ___. | security | commodity | collateral | pension
+Land and buildings are known as ___. | real estate | commodities | securities | goods
+A sudden, sharp fall in share prices across the market is a ___. | stock crash | bank run | housing start | surplus
+When a person or company is legally declared unable to pay their debts, this is called ___. | bankruptcy | merger | refinancing | liquidity
+During a crisis, the government temporarily stopped exchanging banknotes for gold. This is a ___. | suspension of convertibility | deposit insurance | lender of last resort | systemic prevention
+A scheme that guarantees savers will get their money back, up to a limit, if their bank fails is ___. | deposit insurance | mortgage insurance | a performance bond | a letter of credit
+Exporters are easily affected by changes in exchange rates. They are ___ to these changes. | susceptible | overarching | sufficient | sustainable
+Selling all your shares in a panic without thinking carefully is a ___ decision. | hasty | conservative | sustainable | regulatory
+The value of a company that belongs to its owners after all liabilities have been paid is ___. | shareholder equity | dividend | surplus | overheads
+The costs a lender has to pay in order to recover unpaid debts are ___. | collection costs | closing costs | overheads | points
+On a balance sheet, the debts and obligations a company owes to others are its ___. | liabilities | assets | dividends | revenues
+A person or institution that owns shares in a company is a ___. | shareholder | stakeholder | depositor | borrower
+## t14 | Doanh nghiệp, ngân sách & thương mại
+When the government uses public money to rescue a failing bank, it ___ the bank. | bails out | forecloses | indicts | acquires
+Profits a company keeps and reinvests instead of paying them to shareholders are ___. | retained profits | dividends | overheads | liabilities
+Auditors check whether a company can continue operating for the foreseeable future, that is, whether it is a ___. | going concern | trade barrier | monopoly | housing bubble
+A number that measures changes in prices or values, such as the VN-Index, is an ___. | index | impact | inflation | invoice
+A period of significant decline in economic activity, often two consecutive quarters of negative growth, is a ___. | recession | surplus | boom | liberalization
+The total value of the goods a company sells in a period is its ___. | sales | spending | overheads | surplus
+An excess of income over spending, or of exports over imports, is a ___. | surplus | deficit | downturn | default
+The degree to which demand changes when the price changes is measured by ___. | elasticity | volatility | liquidity | solvency
+Producing more goods than the market is able to buy is ___. | overproduction | overdraft | overheads | oversight
+The budget that combines all of a company's departmental budgets is the ___. | master budget | cash budget | operating budget | personal budget
+A plan showing expected cash receipts and payments month by month is the ___. | cash budget | master budget | balance sheet | income statement
+Regular business costs such as rent, electricity and office salaries are ___. | overheads | dividends | assets | revenues
+Taxes on imports, quotas and other measures that restrict international trade are ___. | trade barriers | trade surpluses | trade liberalization | free trade areas
+Removing restrictions on international trade is trade ___. | liberalization | regulation | barrier | recession
+Estimating future sales, costs or economic conditions is ___. | forecasting | budgeting | trading | underwriting
+The financial statement that shows a company's revenue, expenses and profit for a period is the ___. | income statement | balance sheet | cash budget | account statement
+## t18 | Chỉ số kinh tế & tổ chức quốc tế
+The index that measures changes in the average price of goods and services bought by households is the ___. | consumer price index | GDP | GNP | stock index
+The total value of all goods and services produced within a country's borders in a year is ___. | GDP | GNP | CPI | IPO
+The total value produced by a country's residents and businesses, including income earned abroad, is ___. | GNP | GDP | CPI | NSF
+A situation in which house prices rise far above their real value and then fall sharply is a ___. | housing bubble | housing start | bank run | recession
+Economic statistics that usually change before the economy as a whole changes are ___. | leading indicators | lagging indicators | coincident indicators | price indices
+Unemployment, which usually rises only after the economy has already slowed, is a ___ indicator. | lagging | leading | coincident | consumer
+The number of new homes on which construction has begun in a period is called ___. | housing starts | real estate | housing bubble | construction costs
+The ease with which workers can move between jobs or regions is ___. | labor mobility | layoff | human rights | business investment
+Large, sudden and frequent changes in prices are called ___. | volatility | stability | elasticity | solvency
+An economy with very slow growth and weak demand is described as ___. | sluggish | sustainable | overheating | conservative
+Dismissing workers because there is not enough work for them is a ___. | layoff | takeover | bailout | default
+The international organization that lends money to countries facing serious economic difficulties is the ___. | IMF | WTO | OPEC | ASEAN
+The organization that sets global trade rules and settles trade disputes between member nations is the ___. | WTO | IMF | EU | G20
+The group of oil-exporting countries that coordinates oil production and prices is ___. | OPEC | NAFTA | ASEAN | G20
+The regional organization of Southeast Asian countries, of which Vietnam is a member, is ___. | ASEAN | EU | NAFTA | OPEC
+Development that meets present needs without harming future generations is ___ development. | sustainable | sluggish | drastic | hasty
+`;
+
 /* Mẹo làm bài của giáo viên cho từng dạng */
 const TIPS = {
  reorder:["Tìm chủ ngữ trước: mảnh viết hoa chữ cái đầu thường là từ mở câu (The, A, Banks, Could…).","Mảnh có dấu chấm hoặc dấu hỏi là mảnh cuối câu.","Câu hỏi: trợ động từ đứng trước chủ ngữ – Could you…, How does…, Which documents do customers…","Ghép cụm cố định trước: apply for, comply with, prevent … from, refers to, is characterized by, to + V.","Đếm số mạo từ the / a trong đề: phải dùng hết, không thừa không thiếu."],
  gap:["Đọc lướt cả đoạn để nắm chủ đề trước khi điền.","Xác định từ loại cần điền: sau a/an/the → danh từ; sau to / can / must → động từ nguyên mẫu; trước danh từ → tính từ.","Gạch từ trong hộp sau khi dùng. Đề có 3 từ thừa, nên đừng cố dùng hết.","Chú ý collocation: direct deposit / direct debit, raise capital, issue shares, pay closing costs.","Đọc lại câu hoàn chỉnh xem nghĩa có hợp lý không, nhất là với cặp dễ nhầm (contractionary ↔ expansionary)."],
  reading:["Đọc câu hỏi trước, gạch từ khóa (tên riêng, số, thuật ngữ).","Tìm đoạn chứa từ khóa, đọc kỹ 1–2 câu quanh đó. Câu hỏi thường diễn đạt lại (paraphrase).","FALSE thường do: đảo nghĩa (before ↔ after), sai chủ thể (lender ↔ borrower), sai thuật ngữ (credit risk ↔ operational risk).","Cẩn thận với only / all / always / never: chỉ đúng khi bài cũng tuyệt đối như vậy.","Không dùng kiến thức ngoài. Chỉ dựa vào bài đọc."],
  match:["Nhận diện chức năng câu: hỏi lý do (Why…?), cách làm (How…?), lời đề nghị (Would you like…? / Shall I…?), lời gợi ý (Perhaps we should… / Why don't we… / Let's…).","Lời đề nghị → Yes, please / Yes, …; lời gợi ý → Agreed / Good idea / I think it's worth considering.","How can we…? → By + V-ing. Why…? → Because… / To + V / V-ing … will …","Nối thuật ngữ với định nghĩa: appraisal ↔ estimate of market value; retain profits ↔ keeping earnings; cash budget ↔ receipts and payments.","Làm câu chắc chắn trước, loại dần đáp án đã dùng. Mỗi đáp án chỉ dùng MỘT lần."],
+ mcq:["Đọc hết câu hỏi, gạch từ khóa định nghĩa (fixed amount, varying amounts, before/after, buy/sell…) trước khi xem phương án.","Tự nghĩ ra đáp án trong đầu rồi mới đối chiếu A–D. Cách này tránh bị phương án nhiễu dẫn dắt.","Loại trừ các phương án khác từ loại hoặc khác lĩnh vực (ví dụ câu về rủi ro thì loại phishing, dividend).","Chú ý cặp dễ nhầm: standing order ↔ direct debit, bid ↔ ask, GDP ↔ GNP, liquidity ↔ solvency, leading ↔ lagging, merger ↔ takeover bid.","Câu có chỗ trống ___ thì đọc lại cả câu sau khi điền: mạo từ a/an phía trước cũng là gợi ý (an appraisal, an overdraft)."],
  vocab:["Chọn “Số từ mỗi lượt”: Tất cả để học hết một lần (234 từ), hoặc 10–50 từ để chia nhỏ. Thẻ đến hạn ôn luôn được đưa vào trước.","Đọc to từ và câu ví dụ (bấm Nghe), rồi tự đặt một câu mới.","Học theo cặp đối lập: debit ↔ credit, fixed ↔ adjustable, leading ↔ lagging, inflation ↔ deflation, contractionary ↔ expansionary.","Thẻ “Chưa nhớ” sẽ quay lại ngay trong buổi. Thẻ “Nhớ rồi” giãn dần 1 → 2 → 4 → 8 → 16 ngày."],
 };
