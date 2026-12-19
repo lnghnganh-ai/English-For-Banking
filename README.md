@@ -4,6 +4,7 @@ Web ôn thi môn Tiếng Anh chuyên ngành Tài chính – Ngân hàng (AVTCNH)
 
 ## Chia sẻ / sử dụng
 - **`english-for-banking.html`**: file duy nhất, chứa đủ nội dung. Tải về rồi mở bằng trình duyệt là dùng được, gửi file này cho bạn bè để chia sẻ.
+- Bản online (GitHub Pages): https://lnghnganh-ai.github.io/English-For-Banking/
 - Tiến độ học lưu trên trình duyệt của từng máy.
 
 ## Nội dung
