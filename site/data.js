@@ -1,0 +1,528 @@
+/* Nội dung ôn thi English for Banking & Finance.
+   Nguồn: TOPIC SUMMARY (Google Doc), đề giữa kỳ, Review Topics, Final exam revision – matching.
+   Câu/đoạn có nhãn "GV soạn" là bài giáo viên viết thêm theo đúng dạng đề. */
+
+const VOC_RAW = `
+## t1 | Tiền tệ & ngoại hối | Topic 1
+quote currency | đồng định giá (đồng tiền đứng sau trong cặp tỷ giá) | In EUR/USD, the US dollar is the quote currency.
+base currency | đồng yết giá (đồng tiền đứng trước trong cặp tỷ giá) | In EUR/USD, the euro is the base currency.
+bid price | giá mua (giá đại lý mua vào) | The bid price is the rate at which the dealer buys the base currency.
+ask price | giá bán (giá đại lý bán ra) | The ask price is always a little higher than the bid price.
+spread | chênh lệch giá mua – bán | The spread is the dealer's margin between the bid and ask prices.
+cash | tiền mặt | I would like to exchange cash.
+change | tiền thừa trả lại | Please count your change before you leave the counter.
+check | séc (cheque) | She paid the rent by check.
+foreign currency | ngoại tệ | Tourists often buy foreign currency before a trip.
+exchange | đổi tiền, chuyển đổi tiền tệ | Mark needs to exchange Korean won for American dollars.
+balance | số dư | Could you check my account balance, please?
+exchange rate | tỷ giá hối đoái | The exchange rate changes every day.
+spot exchange rate | tỷ giá giao ngay | The spot exchange rate applies to delivery within two business days.
+remittance | kiều hối, chuyển tiền (ra/vào nước) | Migrant workers use remittance services to send money home.
+## t3 | Giấy tờ & tài khoản ngân hàng | Topic 3–4
+deposit | tiền gửi; gửi tiền | Please deposit the cheque before the branch closes today.
+deposit slip | phiếu gửi tiền | Fill in a deposit slip before you hand the cash to the teller.
+account application form | đơn mở tài khoản | New customers must complete an account application form.
+withdrawal form | phiếu rút tiền | I handed the filled withdrawal form to the bank teller.
+account statement | bản sao kê tài khoản | The monthly account statement lists all deposits and withdrawals.
+teller receipt | biên nhận của giao dịch viên | Please keep this teller receipt safely for your records.
+balance sheet | bảng cân đối kế toán | The accountant must prepare the balance sheet at the end of the financial year.
+cashier's check | séc ngân hàng (do ngân hàng phát hành) | The seller asked for a cashier's check for the car.
+customer's register | sổ ghi chép giao dịch của khách hàng | Record every check you write in your customer's register.
+savings account | tài khoản tiết kiệm | A savings account can help you earn interest on your money.
+depositor | người gửi tiền | Deposit insurance protects small depositors.
+interest rate | lãi suất | The central bank raised the interest rate to curb inflation.
+earn interest | sinh lãi, hưởng lãi | Your money earns interest in a time deposit.
+minimum balance | số dư tối thiểu | The minimum balance for this account is one hundred dollars.
+checkbook | sổ séc | He ordered a new checkbook from the bank.
+debit card | thẻ ghi nợ | The customer requested a replacement for the damaged debit card.
+direct deposit | lương/tiền chuyển thẳng vào tài khoản | You can receive your salary through direct deposit.
+average balance | số dư bình quân | The account requires an average balance of $500.
+standing order | lệnh chuyển tiền định kỳ (số tiền cố định) | The bank can set up a standing order to pay her rent every month.
+direct debit | ghi nợ trực tiếp (bên nhận tự trích, số tiền có thể thay đổi) | If the amount is different each month, the bank can use a direct debit.
+pension | lương hưu | Her pension is paid into her current account.
+current account | tài khoản thanh toán | A current account is used for everyday payments and transactions.
+maintenance fee | phí duy trì tài khoản | Jimmy switched to a bank that does not charge a maintenance fee.
+transaction | giao dịch | Checking a balance and transferring money are banking transactions.
+## t4 | Vay vốn & thế chấp | Topic 4–5
+overdraft | thấu chi (chi vượt số dư) | The bank charges high fees for multiple overdrafts.
+returned check | séc bị trả lại (bounced check) | The bank sent back a returned check due to lack of funds.
+bounce | (séc) bị từ chối thanh toán | The cheque bounced because the account did not have enough money.
+NSF | không đủ số dư (non-sufficient funds) | His payment failed because of NSF.
+personal loan | khoản vay cá nhân | She took out a personal loan to pay for her education.
+auto loan | khoản vay mua ô tô | Can you help me apply for an auto loan?
+term | kỳ hạn | The loan has a five-year term.
+early payoff penalty | phí phạt trả nợ trước hạn | The bank charges an early payoff penalty if you pay the loan off early.
+principal | tiền gốc | The borrower must repay the principal at the end of the term.
+mortgage | khoản vay thế chấp (mua nhà) | The bank approved her mortgage to buy a house.
+down payment | khoản trả trước | The customer needs to make a 20% down payment for the house.
+closing costs | chi phí hoàn tất giao dịch | The buyers must pay the closing costs before buying the house.
+financing | sự tài trợ vốn | The bank provides financing for qualified home buyers.
+lender | người / tổ chức cho vay | The lender provides money to the borrower.
+borrower | người đi vay | The borrower must make the monthly loan payments on time.
+interest | tiền lãi | He borrowed $5,000 and paid back $5,126; the extra $126 is interest.
+## t5 | Thế chấp & các loại ngân hàng | Topic 5 (tt) – 8
+foreclose | tịch thu, phát mãi tài sản thế chấp | The bank is threatening to foreclose on the family's house.
+foreclosure | sự tịch thu tài sản thế chấp | His firm handles about 3,000 mortgage foreclosures a year.
+fixed rate | lãi suất cố định | A fixed rate stays the same for the whole term.
+adjustable rate | lãi suất điều chỉnh / thả nổi | Most adjustable rate products have caps on rate adjustments.
+refinance | tái cấp vốn (vay khoản mới để trả khoản cũ) | Many homeowners refinance their mortgages when rates drop.
+mortgage insurance | bảo hiểm khoản vay thế chấp | With a small down payment, the borrower must pay for mortgage insurance.
+amortize | trả dần khoản vay theo từng kỳ | The mortgage is designed to amortize over 25 years.
+steep | mạnh, dốc, đáng kể | House prices are levelling off after the steep rises of recent years.
+strike against | điểm bất lợi, điều cản trở | High hidden fees are a strike against that lender.
+collateral | tài sản thế chấp / bảo đảm | She used her house as collateral for a loan.
+points | điểm (phí trả trước để giảm lãi suất) | The borrower paid two points to reduce the mortgage interest rate.
+appraisal | sự thẩm định giá | The lender requires an appraisal of the house before approving the loan.
+loan origination fee | phí khởi tạo khoản vay | The bank charges a loan origination fee of $200.
+building society | hội tiết kiệm và cho vay (Anh) | Many Britons get their mortgages from a building society.
+retail bank | ngân hàng bán lẻ | A retail bank serves everyday consumers and small businesses.
+investment bank | ngân hàng đầu tư | An investment bank deals with large corporate clients and financial markets.
+in the red | đang âm tiền, thua lỗ (≠ in the black: có lãi) | Oh no, my bank account is in the red!
+balance enquiry | truy vấn số dư | I went to the ATM to make a balance enquiry.
+debit | ghi nợ, trừ tiền (≠ credit: ghi có, cộng tiền) | The bank debited my account for the purchase.
+## t8 | Dịch vụ & tổ chức ngân hàng | Topic 8
+merger | sự sáp nhập | The merger between the two companies created a stronger business.
+takeover bid | đề nghị chào mua thâu tóm | The company made a takeover bid for its main competitor.
+contractor | nhà thầu | The contractor was hired to build the new shopping centre.
+secured loan | khoản vay có tài sản bảo đảm | She took out a secured loan using her house as collateral.
+performance bond | bảo lãnh thực hiện hợp đồng | The contractor had to provide a performance bond before starting.
+letter of credit | thư tín dụng (L/C) | The exporter requested a letter of credit before shipping the goods.
+time deposit | tiền gửi có kỳ hạn | A time deposit usually offers a higher interest rate than a savings account.
+yield | lợi suất, tỷ suất sinh lời | The high yield on government bonds attracts long-term investors.
+non-profit | phi lợi nhuận (≠ for-profit: vì lợi nhuận) | A non-profit credit union reinvests its earnings to benefit its members.
+credit union | quỹ tín dụng (hợp tác xã tín dụng của thành viên) | A credit union is owned and controlled by its members.
+underwriting | bảo lãnh phát hành; thẩm định rủi ro khoản vay | The investment bank handles the underwriting for the new stock issue.
+merchant bank | ngân hàng thương mại (tư vấn DN, tài trợ thương mại) | A merchant bank provides corporate advisory services and trade financing.
+capacity | năng lực trả nợ | The bank evaluates the borrower's repayment capacity before approving the loan.
+guarantee | bảo lãnh, bảo đảm | The bank requires a financial guarantee before approving the business loan.
+creditworthy | đủ uy tín tín dụng | To get a low interest rate, you must prove that you are creditworthy.
+repay | trả nợ | He promised to repay the money by the end of the month.
+repayment | việc trả nợ, khoản trả nợ | Monthly repayment for this car loan is $300.
+inquire | hỏi, tìm hiểu | She called the bank to inquire about the new mortgage rates.
+budget | ngân sách; lập ngân sách | The government increased its budget for healthcare and education.
+securities affiliate | công ty chứng khoán liên kết | The bank opened a securities affiliate to offer investment services.
+thrift | tổ chức tiết kiệm và cho vay | The thrift provides home loans to local residents.
+mutual savings bank | ngân hàng tiết kiệm tương hỗ | A mutual savings bank is owned by its depositors.
+mutually held | được đồng sở hữu | A mutually held organization belongs to its members.
+## t9 | Đầu tư & ngân hàng trung ương | Topic 8 (p3) – 9
+voting rights | quyền biểu quyết | Shareholders exercise their voting rights at the annual general meeting.
+home financing institute | tổ chức tài trợ nhà ở | The home financing institute offers mortgages for first-time buyers.
+conservative | thận trọng | Older investors often prefer a conservative portfolio.
+risky | rủi ro | Investing in cryptocurrency is considered highly risky.
+IPO | phát hành cổ phiếu lần đầu ra công chúng | The tech company raised billions through its IPO.
+strategic planning | hoạch định chiến lược | The board is engaged in strategic planning for the next five years.
+brokerage department | bộ phận môi giới | He works in the brokerage department executing trades for clients.
+acquisition | sự mua lại (buyout) | The acquisition of the startup expanded their market share.
+investment fund | quỹ đầu tư | She put money into a real estate investment fund.
+analyst | chuyên viên phân tích | The financial analyst predicted a downturn in the technology sector.
+stock | cổ phiếu | He bought stock in a renewable energy company.
+stock market | thị trường chứng khoán | The stock market fell sharply after the announcement.
+raise capital | huy động vốn | The startup wants to raise capital for its global expansion.
+issue shares | phát hành cổ phiếu | The corporation decided to issue shares to finance a new plant.
+common shares | cổ phiếu phổ thông | Holders of common shares usually have voting rights.
+bond | trái phiếu | A bond pays periodic interest and repays the principal at maturity.
+maturity | ngày đáo hạn | On the maturity date, the issuer repays the face value of the bond.
+central bank | ngân hàng trung ương | The central bank raised interest rates to control inflation.
+reserve bank | ngân hàng dự trữ | The Federal Reserve Bank acts as the central bank of the United States.
+monetary authority | cơ quan quản lý tiền tệ | The monetary authority intervened to stabilize the exchange rate.
+money supply | lượng cung tiền | An increase in the money supply can lead to higher inflation.
+monopoly | sự độc quyền | The central bank has a monopoly on issuing banknotes.
+fiat money | tiền pháp định (không bảo chứng bằng vàng) | Modern economies rely on fiat money rather than gold-backed currencies.
+legal tender | phương tiện thanh toán hợp pháp | Banknotes and coins are legal tender in most countries.
+inflation | lạm phát | High inflation reduces the purchasing power of consumers.
+price stability | ổn định giá cả | Maintaining price stability is a primary goal of the central bank.
+contractionary | thắt chặt (chính sách tiền tệ) | The central bank adopted a contractionary policy to cool the economy.
+expansionary | nới lỏng, mở rộng (chính sách tiền tệ) | Buying government securities is part of an expansionary monetary policy.
+reserve requirement | tỷ lệ dự trữ bắt buộc | The reserve requirement sets how much of deposits banks must hold.
+currency in circulation | tiền đang lưu thông | The amount of currency in circulation increased last year.
+accessible funds | tiền khả dụng (available funds) | Customers can withdraw their accessible funds at any time.
+remunerate | trả lãi, trả thù lao | The reserve bank remunerates commercial banks for their deposits.
+regulatory | thuộc về quản lý, quy định | Banks must follow regulatory requirements.
+oversight | sự giám sát | Regulatory oversight helps ensure that banks follow the law.
+back | bảo trợ, bảo lãnh (= underwrite) | The government agreed to back the loans to reassure investors.
+curb | kiềm chế, hạn chế | New measures were introduced to curb inflation.
+## t10 | Rủi ro & tội phạm tài chính | Topic 9 (tt) – 10
+indict | truy tố | Prosecutors decided to indict the bank manager for fraud.
+drastic | quyết liệt, nghiêm trọng | The bank made drastic changes to its lending policy.
+critics | những người chỉ trích | Critics say that the new policy is not effective.
+credit risk | rủi ro tín dụng | Banks must assess credit risk before approving loans.
+market risk | rủi ro thị trường | A rate hike that lowers bond prices is an example of market risk.
+liquidity risk | rủi ro thanh khoản | A wave of withdrawals exposed the bank to liquidity risk.
+operational risk | rủi ro hoạt động | A computer system failure can cause operational risk.
+conduct risk | rủi ro hành vi (đối xử không công bằng với KH) | The bank was fined for failing to manage conduct risk.
+financial crime | tội phạm tài chính | Banks must strengthen security to prevent financial crime.
+phishing | lừa đảo trực tuyến (giả mạo để lấy mật khẩu) | Customers should be careful of phishing emails.
+money laundering | rửa tiền | Money laundering is illegal in most countries.
+corruption | tham nhũng | The government promised to fight corruption.
+fraud | gian lận, lừa đảo | The company was accused of financial fraud.
+default | vỡ nợ, không trả được nợ | The borrower may default if he fails to make monthly payments.
+liquidity | tính thanh khoản | Liquidity measures how quickly assets can be turned into cash.
+solvency | khả năng thanh toán (dài hạn) | Long-term solvency means assets cover all long-term obligations.
+hedging | phòng ngừa rủi ro | Companies use forward contracts for hedging against exchange rate changes.
+## t11 | Khủng hoảng & thị trường | Topic 10 (p2)
+collection costs | chi phí thu hồi nợ | The agency tried to minimize its rising collection costs.
+trade | giao dịch, mua bán | Many young traders trade currencies on international platforms.
+portfolio | danh mục đầu tư | She added government bonds to her portfolio to balance the risk.
+security | chứng khoán (pl. securities) | Any debt or equity paper sold to the public is a security.
+commodity | hàng hóa cơ bản (vàng, dầu, cà phê…) | Coffee became a profitable commodity after supply shortages.
+real estate | bất động sản | He made a profit selling commercial real estate downtown.
+financial crisis | khủng hoảng tài chính | The regional financial crisis caused currency devaluations across Asia.
+bank panic | sự hoảng loạn ngân hàng | Misleading news triggered a bank panic across several cities.
+stock crash | sự sụp đổ thị trường chứng khoán | A stock market crash triggered widespread bank panic.
+bank run | rút tiền ồ ạt | Hundreds of customers queued to withdraw money during the bank run.
+bankruptcy | sự phá sản | Bad debt management pushed the retail chain into bankruptcy.
+systemic prevention | phòng ngừa rủi ro hệ thống | Regulators introduced tighter reserve ratios as systemic prevention.
+suspension of convertibility | đình chỉ chuyển đổi (tiền giấy sang vàng) | Governments declared a suspension of convertibility to keep their gold.
+lender of last resort | người cho vay cuối cùng | In a crisis, banks turn to the central bank as the lender of last resort.
+deposit insurance | bảo hiểm tiền gửi | Small savers are protected by deposit insurance.
+demand deposit | tiền gửi không kỳ hạn | Customers keep spending money in a demand deposit account.
+business function | chức năng kinh doanh | Customer care is a vital business function for startups.
+susceptible | dễ bị ảnh hưởng | Exporters are susceptible to exchange rate fluctuations.
+overarching | bao quát, xuyên suốt | Cutting waste was the overarching goal of the new director.
+hasty | vội vàng, hấp tấp | Panic selling is usually a hasty reaction.
+dividend | cổ tức | The corporation announced a 15% cash dividend.
+shareholder | cổ đông | Every major shareholder demanded an explanation.
+shareholder equity | vốn chủ sở hữu | Retaining profits steadily grew the firm's shareholder equity.
+shares | cổ phần, cổ phiếu | The founders still own most of the voting shares.
+liabilities | nợ phải trả | Debts owed to outside parties are recorded as liabilities.
+## t14 | Doanh nghiệp, ngân sách & thương mại | Topic 14 – 16
+bail out | cứu trợ tài chính | The government decided to bail out the failing bank.
+retained profits | lợi nhuận giữ lại | The company reinvested its retained profits in a new factory.
+regulation | quy định, sự điều tiết | New regulations require companies to disclose their finances.
+going concern | (giả định) hoạt động liên tục | The auditor confirmed that the company was a going concern.
+index | chỉ số (pl. indices) | The stock index rose by 2% today.
+recession | suy thoái kinh tế | The country entered a recession after two quarters of negative growth.
+trading | hoạt động giao dịch | Trading on the exchange was suspended for an hour.
+sales | doanh số (≠ sale: việc bán) | The company reported record sales in the third quarter.
+downturn | sự suy giảm | The industry is experiencing a downturn in demand.
+consumer | người tiêu dùng | Consumer confidence fell after the price increase.
+spending | chi tiêu | Government spending on infrastructure rose this year.
+surplus | thặng dư | The country recorded a trade surplus last year.
+elasticity | độ co giãn | The elasticity of demand for luxury goods is high.
+goods | hàng hóa | The factory produces consumer goods for export.
+overproduction | sản xuất dư thừa | Overproduction of steel caused prices to fall.
+impact | tác động | The new tax will have a major impact on small businesses.
+master budget | ngân sách tổng thể | The master budget combines the budgets of every department.
+cash budget | ngân sách tiền mặt | The cash budget shows when the company will need extra funds.
+operating budget | ngân sách hoạt động | The operating budget covers salaries, rent and utilities.
+overheads | chi phí chung, gián tiếp | The company cut its overheads by moving to a smaller office.
+sufficient | đủ | The company has sufficient cash to pay its suppliers.
+budgeting | việc lập ngân sách | Careful budgeting helps households save money.
+forecasting | việc dự báo | Sales forecasting helps managers plan production.
+trade barrier | rào cản thương mại | Tariffs are a common type of trade barrier.
+liberalization | tự do hóa (thương mại) | Trade liberalization has increased exports for many countries.
+humanitarian | (thuộc) nhân đạo | Trade barriers can make humanitarian problems worse.
+cooperation | sự hợp tác | Economic cooperation between nations can reduce conflict.
+complexity | sự phức tạp | The complexity of the tax system confuses small businesses.
+passage | sự di chuyển, đi qua | The passage of goods through the port was delayed by the storm.
+income statement | báo cáo kết quả kinh doanh | The income statement shows revenue, costs and profit.
+operating activities | hoạt động kinh doanh (dòng tiền) | Cash paid to suppliers is classified under operating activities.
+## t18 | Chỉ số kinh tế & tổ chức quốc tế | Topic 18 – 21
+consumer price index | chỉ số giá tiêu dùng (CPI) | The consumer price index rose by 0.3% last month.
+GNP | tổng sản phẩm quốc dân | GNP increased thanks to earnings from businesses abroad.
+GDP | tổng sản phẩm quốc nội | GDP grew by 5.2% in the third quarter.
+housing bubble | bong bóng bất động sản | When rates rose sharply, the housing bubble burst.
+leading indicators | chỉ báo dẫn dắt (thay đổi trước nền kinh tế) | Stock prices and building permits are key leading indicators.
+coincident indicators | chỉ báo trùng khớp (thay đổi cùng lúc) | Coincident indicators show the current performance of the economy.
+lagging indicators | chỉ báo trễ (thay đổi sau) | Unemployment rates are lagging indicators.
+housing starts | số nhà ở khởi công | A rise in housing starts may indicate confidence in the housing market.
+labor mobility | tính linh động của lao động | Labor mobility lets workers move to where jobs are available.
+deflation | giảm phát | Deflation can discourage consumers from spending.
+stagflation | lạm phát đình trệ | Stagflation means prices rise while growth remains weak.
+volatility | sự biến động | High volatility makes it hard to predict future prices.
+consumer spending | chi tiêu tiêu dùng | Consumer spending increases when people feel confident.
+sluggish economy | nền kinh tế trì trệ | A sluggish economy can reduce business profits.
+business investment | đầu tư kinh doanh | Business investment improves productivity and growth.
+struggle | chật vật, vật lộn | Many small businesses struggle to survive during a recession.
+economic stability | ổn định kinh tế | Economic stability helps attract foreign investors.
+sustainable | bền vững | Governments should develop sustainable policies.
+human rights | quyền con người | Protecting human rights is essential for a fair society.
+collapse | sự sụp đổ; sụp đổ | The collapse of a major bank affects the whole financial system.
+layoff | sự sa thải, cắt giảm nhân sự | The company announced a large layoff due to falling sales.
+stabilize | làm ổn định | The central bank may raise rates to stabilize the economy.
+IMF | Quỹ Tiền tệ Quốc tế | The IMF provides support to countries facing economic difficulties.
+WTO | Tổ chức Thương mại Thế giới | The WTO resolves trade disputes among member nations.
+NAFTA | Hiệp định Thương mại Tự do Bắc Mỹ | NAFTA created a free trade area among Canada, Mexico and the US.
+OPEC | Tổ chức các nước xuất khẩu dầu mỏ | OPEC announced a cut in oil production.
+ASEAN | Hiệp hội các quốc gia Đông Nam Á | ASEAN aims to accelerate economic growth in the region.
+EU | Liên minh châu Âu | The EU has strict rules on data privacy.
+G20 | Nhóm 20 nền kinh tế lớn | G20 leaders discussed global economic stability.
+`;
+
+/* Sắp xếp câu: "mảnh / mảnh / ... // đáp án || đáp án khác" */
+const REO_RAW = `
+## o1 | Giấy tờ & tài khoản (Topic 3–4)
+minimum / bank / one / for / account / The / balance / this / dollars. / hundred / is // The minimum balance for this bank account is one hundred dollars.
+this / teller / for / reference / keep / your / Please / and / future / records. / receipt / safely // Please keep this teller receipt safely for your future reference and records.
+savings / you / on / A / account / money. / help / can / earn / interest / your // A savings account can help you earn interest on your money.
+debit card. / The / replacement / the / damaged / for / requested / a / customer // The customer requested a replacement for the damaged debit card.
+The / prepare / financial / end / at / accountant / balance sheet / of / must / the / the / the / year. // The accountant must prepare the balance sheet at the end of the financial year.
+handed / bank / the / filled / I / withdrawal / teller. / to / form / the // I handed the filled withdrawal form to the bank teller.
+like / to / I / would / cash / exchange. // I would like to exchange cash.
+balance / check / Could / my / you / account / please? // Could you check my account balance, please?
+would / withdraw / account. / like / $2000 / my / from / savings / to / I // I would like to withdraw $2000 from my savings account.
+before / the / closes / deposit / branch / the / Please / cheque / today. // Please deposit the cheque before the branch closes today.
+need / documents / open / savings / customers / account? / a / do / Which / to // Which documents do customers need to open a savings account?
+a current account. / open / I / would like / to // I would like to open a current account.
+charge / Jimmy / a / that / a new / switched / fee. / not / bank / to / maintenance / does // Jimmy switched to a new bank that does not charge a maintenance fee.
+Mark / American / won / Korean / these / to / exchange / dollars. / needs / for // Mark needs to exchange these Korean won for American dollars.
+## o2 | Vay & thế chấp (Topic 4–5)
+avoid / Customers / monitor / accounts / their / overdrafts. / should / to // Customers should monitor their accounts to avoid overdrafts.
+requires / The account / $500. / of / an / average balance // The account requires an average balance of $500.
+apply for / help / an / Can / auto loan? / you / me // Can you help me apply for an auto loan?
+interest rate. / choose / I / savings / want / higher / to / plan / get / a / long-term / a / to // I want to choose a long-term savings plan to get a higher interest rate.
+amount / the / bank. / must / repay / borrower / to / the / principal / The // The borrower must repay the principal amount to the bank.
+house. / must / the / before / costs / buyers / buying / pay / the / closing / The // The buyers must pay the closing costs before buying the house.
+bank / The / collateral / required / loan. / secured / for / the // The bank required collateral for the secured loan.
+repay / principal / must / The / borrower / the / term. / end / of / at / the / the // The borrower must repay the principal at the end of the term.
+refinance / Homeowners / their / often / mortgages / when / fall. / rates // Homeowners often refinance their mortgages when rates fall.
+Would / like / you / to / an / arrange / appraisal? / us // Would you like us to arrange an appraisal?
+## o3 | Dịch vụ ngân hàng (Topic 8)
+merger / the / between / two / companies / was / successful. / The // The merger between the two companies was successful.
+A / performance bond / protects / the / client / if / the / contractor / fails / to / complete / the project. // A performance bond protects the client if the contractor fails to complete the project.
+The bank / opened / a / securities affiliate / to / offer / investment services. // The bank opened a securities affiliate to offer investment services.
+Many people / prefer / mutual savings banks / because / they / offer / competitive / interest rates. // Many people prefer mutual savings banks because they offer competitive interest rates.
+balance / to / the / off / failed / who / borrower / face / penalties. / heavy / will / pay / The // The borrower who failed to pay off the balance will face heavy penalties.
+required / repayment / ensure / to / is / schedule / strict / A / financial / stability. // A strict repayment schedule is required to ensure financial stability.
+deposit / interest / A / higher / offers / rate. / time / a // A time deposit offers a higher interest rate.
+services. / A / provides / merchant bank / financial // A merchant bank provides financial services.
+dealer's / The / spread / is / margin / the / between / bid and ask prices. / the // The spread is the dealer's margin between the bid and ask prices.
+deposit insurance. / are / Small savers / by / protected // Small savers are protected by deposit insurance.
+## o4 | Đầu tư & NHTW (Topic 8–9)
+voting rights / Shareholders / important company decisions. / have / to participate in // Shareholders have voting rights to participate in important company decisions.
+A home financing institute / financial services / provides / for purchasing homes. // A home financing institute provides financial services for purchasing homes.
+Conservative investors / usually / prefer / low-risk investments. // Conservative investors usually prefer low-risk investments.
+Fiat money / a physical commodity / is not backed by / such as gold. // Fiat money is not backed by a physical commodity such as gold.
+for settling debts. / Legal tender / money / recognized by law / is // Legal tender is money recognized by law for settling debts.
+over time. / Inflation / a general increase in prices / refers to // Inflation refers to a general increase in prices over time.
+central / The / monetary / bank / policy. / formulates / national // The central bank formulates national monetary policy.
+stability / Price / sustainable / supports / economic / growth. // Price stability supports sustainable economic growth.
+inflation / for / How / borrowing / does / increase / households? / costs // How does inflation increase borrowing costs for households?
+explain / Could / you / how / the / works? / lender of last resort // Could you explain how the lender of last resort works?
+## o5 | Chính sách & rủi ro (Topic 9–10)
+curb / adopted / to / a / policy / The central bank / inflation. / contractionary / rising // The central bank adopted a contractionary policy to curb rising inflation.
+interest rates. / decreased / the / when / Currency in circulation / raised / monetary authority // Currency in circulation decreased when the monetary authority raised interest rates.
+pay / accessible funds / Customers / can / urgent bills. / use / their / to / immediately // Customers can use their accessible funds immediately to pay urgent bills. || Customers can immediately use their accessible funds to pay urgent bills.
+for / the / indict / Prosecutors / fraud. / bank manager / to / decided // Prosecutors decided to indict the bank manager for fraud.
+rise / Critics / hurt / said / would / small businesses. / the / drastic / in / interest rates // Critics said the drastic rise in interest rates would hurt small businesses.
+for / The reserve bank / will / the / commercial banks / deposits / remunerate / hold. / they // The reserve bank will remunerate commercial banks for the deposits they hold.
+Tighter regulatory oversight / customers. / is / to / needed / protect // Tighter regulatory oversight is needed to protect customers.
+to / The government / back / agreed / loans / the / reassure / investors. / to // The government agreed to back the loans to reassure investors.
+customers / Phishing / trick / into / their / scams / revealing / passwords. // Phishing scams trick customers into revealing their passwords.
+report / money laundering / and / Banks / corruption / to / fight / financial crime. / must // Banks must report money laundering and corruption to fight financial crime. || Banks must report corruption and money laundering to fight financial crime.
+in / loan default / A rise / credit risk / increases / for / banks. // A rise in loan default increases credit risk for banks.
+manage / market risk / Banks / and / liquidity risk / must / carefully. // Banks must manage market risk and liquidity risk carefully. || Banks must manage liquidity risk and market risk carefully.
+must / Banks / strict / comply / anti-money / with / regulations. / laundering // Banks must comply with strict anti-money laundering regulations.
+## o6 | Thị trường & doanh nghiệp (Topic 10–16)
+market / stock / crash / triggered / panic. / A / bank / widespread // A stock market crash triggered widespread bank panic.
+to prevent / bail out / The government / its collapse. / the struggling airline / decided to // The government decided to bail out the struggling airline to prevent its collapse.
+after / Trading / the index / on the stock exchange / fell sharply. / was suspended // Trading on the stock exchange was suspended after the index fell sharply.
+fund / Retained profits / can be used / to / future growth. // Retained profits can be used to fund future growth.
+during / fell sharply / Consumer spending / the economic downturn. // Consumer spending fell sharply during the economic downturn.
+Auditors / whether / a going concern. / the company is / must check // Auditors must check whether the company is a going concern.
+to launch / Sufficient funds / are required / the new product. // Sufficient funds are required to launch the new product.
+helps / Forecasting / managers / the operating budget. / to prepare // Forecasting helps managers to prepare the operating budget.
+Trade barriers / the flow / of goods / can limit / between countries. // Trade barriers can limit the flow of goods between countries.
+Humanitarian organizations / to the flood victims. / aid / provided // Humanitarian organizations provided aid to the flood victims.
+A recession / on bank lending. / can have / a serious impact // A recession can have a serious impact on bank lending.
+a surplus / Overproduction / led to / of goods / in the market. // Overproduction of goods led to a surplus in the market.
+between nations / Economic cooperation / conflict. / can reduce // Economic cooperation between nations can reduce conflict.
+risk. / diversify / Investors / portfolios / their / to / reduce // Investors diversify their portfolios to reduce risk.
+trade. / Letter / reduces / of / international / credit / payment / in / risk // Letter of credit reduces payment risk in international trade.
+flows / Operating / cash / reflect / core / business / activities. // Operating cash flows reflect core business activities.
+commercial / deposits / Retail / accept / banks / from / customers. / individual // Retail commercial banks accept deposits from individual customers.
+fluctuations. / Companies / hedge / exchange / against / foreign / rate // Companies hedge against foreign exchange rate fluctuations.
+balance / Assets / sheet. / equal / on / liabilities / equity / plus / a // Assets equal liabilities plus equity on a balance sheet.
+the dividend. / The board / to / decided / retain / instead of / profits / paying // The board decided to retain profits instead of paying the dividend.
+a cash budget / Why / we / don't / prepare / first? // Why don't we prepare a cash budget first?
+## o7 | Kinh tế vĩ mô & tổ chức (Topic 18–21)
+The IMF / international monetary / to promote / cooperation / works / and financial stability. // The IMF works to promote international monetary cooperation and financial stability.
+can help / Labor mobility / industries / adjust / to economic downturns and layoffs. // Labor mobility can help industries adjust to economic downturns and layoffs.
+leading indicators / Housing starts / for future / serve as / economic activity and recovery. // Housing starts serve as leading indicators for future economic activity and recovery.
+a free trade area / NAFTA / created / among Canada, Mexico and the United States. // NAFTA created a free trade area among Canada, Mexico and the United States.
+prevent / its / collapse / The government / the / housing market. / intervened / to / of // The government intervened to prevent the collapse of its housing market.
+Stagflation / low growth, / high unemployment / is characterized by / and persistent inflation. // Stagflation is characterized by low growth, high unemployment and persistent inflation.
+to balance / human rights. / Sustainable growth / economic development and / requires governments // Sustainable growth requires governments to balance economic development and human rights.
+in maintaining / long-term economic stability. / Gross private investment / plays a vital role // Gross private investment plays a vital role in maintaining long-term economic stability.
+can cause / borrowers / Deflation / with real debt burdens. / to struggle // Deflation can cause borrowers to struggle with real debt burdens.
+significantly / during / The consumer price index / fluctuated / the high inflation period. // The consumer price index fluctuated significantly during the high inflation period.
+If you / we would / statements / your company's / for the / idea of / situation. / a better / your income / past seven years, / gave us / have // If you gave us your income statements for the past seven years, we would have a better idea of your company's situation.
+is / What / the / today? / exchange rate / for euros // What is the exchange rate for euros today?
+`;
+
+/* Điền từ vào đoạn văn: [[từ]] là chỗ trống; extra là 3 từ thừa trong hộp (giống format đề). */
+const GAPS = [
+ {id:"g1",src:"Đề giữa kỳ",title:"Rising costs for small firms",extra:["money","rates","deposit"],
+  text:"Many companies had to rethink their plans when rising [[inflation]] increased their costs. Small firms needed support to run their daily [[business]], but access to credit was limited. Banks tried to [[finance]] certain projects to help keep these firms stable. Some owners decided to [[modify]] their budgets to avoid overspending. When regular [[payments]] increased, keeping cash flow stable became a top priority."},
+ {id:"g2",src:"Đề giữa kỳ",title:"A full-service bank",extra:["standing order","overdraft","pension"],
+  text:"We are a full-service bank and offer products to both large and small customers. For people who want to regularly deposit and withdraw money, we suggest opening a(n) [[current]] account with us. You can receive your salary through [[direct deposit]] and pay your bills through [[direct debit]]. With your bank card, you can [[withdraw]] money from ATMs everywhere and at any time. You can also get your [[statement]] of account from the machines at the bank so you know how much money you have in your account."},
+ {id:"g3",src:"GV soạn",title:"Opening a savings account",extra:["foreclosure","merger","stagflation"],
+  text:"To open a savings account, a new customer first completes an [[account application form]] and shows her ID card. The bank explains that a [[minimum balance]] of $100 is required; otherwise a monthly [[maintenance fee]] will be charged. Each time she puts money in, she fills in a [[deposit slip]] and receives a [[teller receipt]] as proof. At the end of each month, she checks her [[account statement]] to see her balance and the [[interest]] she has earned."},
+ {id:"g4",src:"GV soạn",title:"Buying a first home",extra:["dividend","foreclosure","yield"],
+  text:"Minh and Lan want to buy their first apartment. They have saved enough for a 20% [[down payment]], and the bank will lend them the rest through a 25-year [[mortgage]]. Before approving the loan, the lender arranges an [[appraisal]] to estimate the market value of the property, which will serve as [[collateral]]. The couple chooses a [[fixed rate]] so that their monthly repayments stay the same. They must also pay [[closing costs]] before they receive the keys."},
+ {id:"g5",src:"GV soạn",title:"Fighting inflation",extra:["expansionary","legal tender","merger"],
+  text:"When the [[consumer price index]] rose by more than 6% last year, the [[central bank]] decided to act. It adopted a [[contractionary]] policy and raised its benchmark interest rate. Higher borrowing costs reduced the [[money supply]] and encouraged households to save rather than spend. The aim was to restore [[price stability]] without pushing the economy into a [[recession]]."},
+ {id:"g6",src:"GV soạn",title:"When panic spreads",extra:["dividend","surplus","IPO"],
+  text:"In 2008, rumours about bad loans caused a [[bank run]] at several lenders, as depositors queued to withdraw their savings. Banks suddenly faced serious [[liquidity risk]] because they could not turn their assets into cash fast enough. To stop the [[financial crisis]] from spreading, the central bank acted as the [[lender of last resort]], and the government decided to [[bail out]] the largest institutions. Since then, [[deposit insurance]] has given small savers more confidence."},
+ {id:"g7",src:"GV soạn",title:"From profit to dividend",extra:["overdraft","bankruptcy","layoff"],
+  text:"At the annual general meeting, shareholders used their [[voting rights]] to approve the board's plan. The company earned a record profit, but instead of paying a large [[dividend]], it kept most of the money as [[retained profits]]. The directors explained that these funds would pay for a new factory and increase [[shareholder equity]]. Analysts believe the decision will support the share [[price]] in the long run."},
+ {id:"g8",src:"GV soạn",title:"Keeping a bank safe",extra:["market risk","legal tender","surplus"],
+  text:"Every bank faces several kinds of risk. [[Credit risk]] arises when borrowers [[default]] on their loans. A computer failure or human error creates [[operational risk]]. Banks must also fight [[financial crime]]: criminals send [[phishing]] emails to steal passwords, while others use [[money laundering]] to hide where illegal money comes from."},
+ {id:"g9",src:"GV soạn",title:"Paying across borders",extra:["mortgage","phishing","overdraft"],
+  text:"A Vietnamese exporter of coffee, a valuable [[commodity]], agreed to sell 20 tonnes to a buyer in Germany. To reduce payment risk, the exporter asked the importer's bank to issue a [[letter of credit]], so the bank would pay once the shipping documents were presented. Because the price was set in euros, the exporter also used forward contracts for [[hedging]] against changes in the [[exchange rate]]. Thanks to trade [[liberalization]], fewer [[trade barriers]] now slow the passage of goods."},
+ {id:"g10",src:"GV soạn",title:"Planning with budgets",extra:["dividend","collateral","IPO"],
+  text:"Every year the finance team prepares a [[master budget]] that combines the plans of all departments. The [[operating budget]] covers salaries, rent and other [[overheads]], while the [[cash budget]] shows when the company may run short of money. Accurate sales [[forecasting]] is essential, because during an economic [[downturn]] revenue can fall quickly."},
+ {id:"g11",src:"GV soạn",title:"Going public",extra:["retail bank","overdraft","deflation"],
+  text:"A fast-growing tech company wanted to [[raise capital]] for its global expansion. With the help of an [[investment bank]], it decided to [[issue shares]] to the public for the first time in an [[IPO]]. The bank's [[underwriting]] team assessed the risk and guaranteed the sale of the new [[securities]]."},
+ {id:"g12",src:"GV soạn",title:"Reading the economy",extra:["mortgage","teller receipt","overdraft"],
+  text:"Economists watch many signals. Building permits and [[housing starts]] are [[leading indicators]] because they change before the economy does, while unemployment is a lagging indicator. When prices fall for a long time, [[deflation]] can stop people spending. Even worse is [[stagflation]], when high inflation comes with slow growth. Strong [[GDP]] growth with low [[volatility]] usually means economic stability."},
+];
+
+/* Reading True/False: [câu, đáp án, giải thích] */
+const READS = [
+ {id:"rd1",title:"Choosing a bank account",
+  text:"When Hoa started her first job, she visited a retail bank to open two accounts. The adviser recommended a current account for everyday payments. Her employer would pay her salary straight into it by direct deposit, and she could set up a standing order to pay the same amount of rent every month. For bills that change from month to month, such as electricity, the adviser suggested a direct debit instead.\nHoa also opened a savings account. It pays a higher interest rate than the current account, but she must keep a minimum balance of $200; if the balance falls below that, a monthly maintenance fee of $3 is charged. Finally, the adviser warned her not to spend more than she has, because each overdraft costs $25, and a check returned for NSF is also charged.",
+  qs:[["Hoa opened her accounts at an investment bank.",false,"Bài viết: “she visited a retail bank” – ngân hàng bán lẻ, không phải ngân hàng đầu tư."],
+      ["Hoa's salary will be paid into her current account by direct deposit.",true,"“Her employer would pay her salary straight into it by direct deposit.”"],
+      ["A standing order is the best way to pay a bill whose amount changes every month.",false,"Standing order dùng cho số tiền cố định (rent). Hóa đơn thay đổi → “a direct debit instead”."],
+      ["The savings account pays more interest than the current account.",true,"“It pays a higher interest rate than the current account.”"],
+      ["Hoa is charged $25 each time she spends more money than she has in her account.",true,"Spend more than she has = overdraft; “each overdraft costs $25”."]]},
+ {id:"rd2",title:"How a mortgage works",
+  text:"A mortgage is a long-term loan used to buy property, and the property itself is the collateral. Most lenders ask for a down payment of around 20% of the price. Borrowers who pay less than this usually have to buy mortgage insurance, which protects the lender — not the borrower — if the loan is not repaid. Before approving the loan, the lender orders an independent appraisal of the home.\nBorrowers can choose a fixed rate, which stays the same for the whole term, or an adjustable rate, which may change with market conditions. Some borrowers pay points at closing to lower their interest rate. Each monthly payment covers both interest and part of the principal, so the loan is gradually amortized. If the borrower stops paying for several months, the lender may foreclose and sell the property.",
+  qs:[["The house that is bought serves as collateral for the mortgage.",true,"“the property itself is the collateral”."],
+      ["Mortgage insurance protects the borrower if they cannot repay.",false,"“protects the lender — not the borrower”."],
+      ["The appraisal is carried out after the loan has been approved.",false,"“Before approving the loan, the lender orders an independent appraisal” – trước, không phải sau."],
+      ["Paying points can reduce the interest rate on a mortgage.",true,"“Some borrowers pay points at closing to lower their interest rate.”"],
+      ["Monthly mortgage payments cover only the interest.",false,"“covers both interest and part of the principal”."]]},
+ {id:"rd3",title:"The role of the central bank",
+  text:"The central bank, sometimes called the reserve bank or the monetary authority, has a monopoly on issuing a country's currency. Today almost all currencies are fiat money: they are not backed by gold but are accepted because the law makes them legal tender.\nThe central bank's main goal is price stability. When the consumer price index rises too quickly, it can adopt a contractionary policy, raising interest rates to curb inflation and reduce the money supply. When the economy is sluggish, it does the opposite and follows an expansionary policy. The central bank also requires commercial banks to keep part of their deposits as reserves, and in a crisis it acts as the lender of last resort, lending to banks that cannot obtain short-term funding anywhere else.",
+  qs:[["Only the central bank is allowed to issue the national currency.",true,"“has a monopoly on issuing a country's currency” – độc quyền = chỉ mình nó."],
+      ["Fiat money has value because it can be exchanged for gold.",false,"“they are not backed by gold but are accepted because the law makes them legal tender”."],
+      ["A contractionary policy involves lowering interest rates.",false,"Contractionary policy = “raising interest rates to curb inflation”."],
+      ["An expansionary policy is used when economic growth is weak.",true,"“When the economy is sluggish … follows an expansionary policy.” Sluggish = trì trệ, tăng trưởng yếu."],
+      ["As lender of last resort, the central bank lends to banks that cannot get short-term funds elsewhere.",true,"“lending to banks that cannot obtain short-term funding anywhere else”."]]},
+ {id:"rd4",title:"Bank runs and banking crises",
+  text:"A bank run happens when many depositors try to withdraw their money at the same time because they fear the bank will fail. Since banks lend out most of their demand deposits, even a healthy bank cannot pay everyone at once. In the past, rumours or a stock crash could quickly turn into a bank panic that spread from one city to another, and governments sometimes declared a suspension of convertibility, temporarily refusing to exchange banknotes for gold.\nModern systems rely on systemic prevention instead. Deposit insurance guarantees small savers' money, so they have little reason to rush to the bank, and central banks can lend emergency funds. However, critics argue that if governments always bail out large banks, managers may make hasty, risky decisions, expecting to be rescued.",
+  qs:[["A bank run can cause problems even for a financially healthy bank.",true,"“even a healthy bank cannot pay everyone at once”."],
+      ["Banks keep all their demand deposits as cash.",false,"“banks lend out most of their demand deposits”."],
+      ["During a suspension of convertibility, banknotes could not be exchanged for gold for a period of time.",true,"“temporarily refusing to exchange banknotes for gold” – temporarily = for a period of time."],
+      ["Deposit insurance encourages small savers to withdraw their money quickly.",false,"Ngược lại: “they have little reason to rush to the bank”."],
+      ["Critics believe bailouts may encourage risky behaviour by bank managers.",true,"“managers may make hasty, risky decisions, expecting to be rescued”."]]},
+ {id:"rd5",title:"The risks banks face",
+  text:"Banks earn money by taking risks, but they must manage them carefully. Credit risk is the danger that borrowers will default and fail to repay principal and interest. Market risk comes from changes in prices: for example, when a central bank raises rates, the value of the bonds a bank holds can fall. Liquidity risk is the risk of not having enough cash to meet obligations as they fall due. Operational risk arises from failed systems, processes or people, such as a computer breakdown, while conduct risk refers to the unfair treatment of customers.\nBanks are also targets of financial crime. Phishing emails trick customers into revealing their passwords, and criminals use money laundering to hide the origin of illegal funds. Regulators impose heavy fines on banks with weak controls.",
+  qs:[["Credit risk is linked to borrowers who fail to repay their loans.",true,"“the danger that borrowers will default and fail to repay”."],
+      ["A rise in interest rates can lower the value of bonds a bank owns.",true,"“when a central bank raises rates, the value of the bonds a bank holds can fall” – market risk."],
+      ["Liquidity risk refers to the unfair treatment of retail customers.",false,"Đối xử không công bằng là conduct risk. Liquidity risk = không đủ tiền mặt."],
+      ["A computer breakdown is an example of market risk.",false,"Computer breakdown → operational risk."],
+      ["Regulators may fine banks that have weak controls.",true,"“Regulators impose heavy fines on banks with weak controls.”"]]},
+ {id:"rd6",title:"Investment banking and going public",
+  text:"Unlike a retail bank, which serves ordinary consumers, an investment bank works mainly with large companies and governments. One of its main services is underwriting: when a company wants to raise capital, the bank assesses the risk, sets a price and guarantees the sale of the new shares. The first time a private company sells shares to the public is called an initial public offering, or IPO.\nAfter the IPO, investors can buy and sell the stock on the stock market, and those who hold common shares usually receive voting rights. Investment banks also advise on mergers and acquisitions, and their brokerage departments execute trades for clients. Because these activities are riskier than ordinary lending, many countries require banks to place them in a separate securities affiliate.",
+  qs:[["Investment banks mainly serve individual consumers.",false,"Đó là retail bank. Investment bank “works mainly with large companies and governments”."],
+      ["In underwriting, the bank guarantees the sale of new shares.",true,"“guarantees the sale of the new shares”."],
+      ["An IPO takes place when a company sells shares to the public for the first time.",true,"“The first time a private company sells shares to the public is called an IPO.”"],
+      ["Holders of common shares normally have no voting rights.",false,"“those who hold common shares usually receive voting rights”."],
+      ["Some countries require investment activities to be kept in a separate securities affiliate.",true,"“many countries require banks to place them in a separate securities affiliate”."]]},
+ {id:"rd7",title:"When the economy slows down",
+  text:"Economists use indicators to judge the health of the economy. Leading indicators, such as stock prices, building permits and housing starts, tend to change before the economy as a whole. Coincident indicators, like GDP and retail sales, move at the same time, while lagging indicators, such as the unemployment rate, change only after the economy has already turned.\nIn a recession, consumer spending and business investment fall, companies announce layoffs and many small firms struggle to survive. Deflation, a general fall in prices, may sound attractive but can make things worse: consumers delay purchases, expecting prices to fall further, and the real burden of debt rises. The worst case is stagflation, in which prices keep rising while growth remains weak and unemployment is high.",
+  qs:[["Housing starts usually change before the overall economy does.",true,"Housing starts là leading indicator – “change before the economy as a whole”."],
+      ["The unemployment rate is a leading indicator.",false,"Unemployment rate là lagging indicator."],
+      ["During a recession, companies often cut jobs.",true,"“companies announce layoffs” – layoff = cắt giảm nhân sự."],
+      ["Deflation encourages consumers to buy goods immediately.",false,"“consumers delay purchases, expecting prices to fall further”."],
+      ["Stagflation combines rising prices with weak economic growth.",true,"“prices keep rising while growth remains weak”."]]},
+ {id:"rd8",title:"Budgeting in a downturn",
+  text:"When sales began to fall during the economic downturn, the board of a furniture maker asked its finance director to review the company's budgets. The master budget combines all departmental plans, but the director paid special attention to two parts. The operating budget showed that overheads such as rent and utilities had risen by 12%, so the company moved to a smaller office.\nThe cash budget, which projects receipts and payments month by month, revealed that the firm would not have sufficient cash in March to pay its suppliers. The board therefore postponed additional inventory purchases and decided to keep this year's profits in the business instead of declaring a dividend. The director also improved sales forecasting so that the factory would avoid overproduction and a surplus of unsold goods.",
+  qs:[["The company's sales rose during the downturn.",false,"“sales began to fall during the economic downturn”."],
+      ["Rent and utilities are examples of overheads.",true,"“overheads such as rent and utilities”."],
+      ["The cash budget showed a possible cash shortage in March.",true,"“would not have sufficient cash in March” = thiếu tiền mặt."],
+      ["The board decided to pay shareholders a larger dividend.",false,"“keep this year's profits in the business instead of declaring a dividend” – giữ lại lợi nhuận."],
+      ["Better forecasting is meant to prevent the company from producing too many goods.",true,"“avoid overproduction and a surplus of unsold goods”."]]},
+];
+
+/* Matching responses: [câu hỏi, câu trả lời đúng, giải thích]. Set m1 giữ nguyên thứ tự A–G của đề ôn. */
+const MATCH = [
+ {id:"m1",title:"Final exam revision (đề ôn của lớp)",fixed:[2,5,0,4,6,1,3],
+  pairs:[["How can we determine the dealer's margin between the bid price and the ask price?","By subtracting the rate at which the dealer purchases the base currency from the rate at which it sells that currency.","How can we…? → trả lời cách làm bằng “By + V-ing”. Dealer's margin = spread = ask – bid."],
+   ["Could you clarify how the central bank can act as lender of last resort during a banking crisis?","It may provide emergency funding to eligible institutions unable to obtain short-term financing from normal market sources.","Lender of last resort ↔ “emergency funding … unable to obtain short-term financing”."],
+   ["Would you like us to arrange an appraisal before you use your property as collateral for the mortgage?","Yes, an independent estimate of the home's market value would help establish how much the lender might advance.","Would you like…? (lời đề nghị) → “Yes, …”. Appraisal = independent estimate of market value."],
+   ["Why has the board decided to retain profits rather than declare a dividend this financial year?","Keeping earnings within the business will provide funds for expansion instead of distributing them to the company's shareholders.","Retain profits ↔ “keeping earnings within the business”; dividend ↔ “distributing them to shareholders”."],
+   ["Perhaps we should prepare a cash budget before committing to additional inventory purchases during this economic downturn.","Agreed. Projecting receipts and payments will reveal whether we can cover upcoming obligations despite weaker sales revenue.","Perhaps we should… (gợi ý) → “Agreed.” Cash budget = projecting receipts and payments."],
+   ["How will contractionary monetary policy help restore price stability when the consumer price index is rising rapidly?","Well, higher interest rates would encourage people to save rather than spend, helping to ease inflationary pressures.","Contractionary policy = tăng lãi suất; CPI rising = inflation → “ease inflationary pressures”."],
+   ["Why don't we refinance our existing mortgage now that lenders are offering substantially lower fixed rates?","I think it's worth considering, especially if the reduction in our interest payments is greater than the cost of arranging a new loan.","Why don't we…? (gợi ý) → “I think it's worth considering”. Refinance ↔ “arranging a new loan”."]]},
+ {id:"m2",title:"At the bank counter",
+  pairs:[["Could you check my account balance, please?","Certainly. May I see your debit card and some ID first?","Lời nhờ lịch sự “Could you…, please?” → “Certainly.” + bước tiếp theo."],
+   ["Would you like to set up a standing order for your rent?","Yes, please. The amount is the same every month, so that would be convenient.","Standing order ↔ số tiền cố định hằng tháng."],
+   ["How can I avoid paying the monthly maintenance fee?","Just keep at least the minimum balance of $200 in your account.","How can I…? → cách làm. Maintenance fee bị miễn khi giữ minimum balance."],
+   ["Why was my cheque returned by the bank?","I'm afraid there were non-sufficient funds in your account when it was presented.","Why…? → nguyên nhân. Returned cheque ↔ NSF."],
+   ["Perhaps you should put your savings into a time deposit.","Good idea. A higher interest rate would help my money grow faster.","Perhaps you should… → “Good idea.” Time deposit ↔ higher interest rate."],
+   ["What should I do if I lose my debit card?","Call us immediately so that we can block the card and secure your account.","What should I do if…? → lời khuyên hành động."],
+   ["Shall I fill in a withdrawal form for this amount?","Yes, please, and hand it to the teller together with your ID card.","Shall I…? (đề nghị làm gì) → “Yes, please, and …”. Withdrawal form ↔ teller."]]},
+ {id:"m3",title:"Loans and mortgages",
+  pairs:[["How much do we need for the down payment on this apartment?","Usually about 20% of the purchase price; otherwise you will need mortgage insurance.","How much…? → con số / tỷ lệ."],
+   ["Would you prefer a fixed rate or an adjustable rate?","A fixed rate, please. I want my monthly repayments to stay the same.","Câu hỏi lựa chọn A or B → chọn một: “A fixed rate, please.”"],
+   ["Why does the bank need collateral for this loan?","Because it can sell the asset to recover its money if the borrower defaults.","Why…? → “Because …”. Collateral ↔ tài sản bán để thu hồi nợ."],
+   ["Is there an early payoff penalty if I repay the loan ahead of schedule?","Yes, there is a charge of 2% of the remaining principal.","Câu hỏi Yes/No → “Yes, there is …”."],
+   ["Why don't we pay two points at closing?","It makes sense if we keep the house long enough for the lower rate to cover the cost.","Why don't we…? (gợi ý) → đánh giá lợi/hại. Points ↔ lower rate."],
+   ["What happens if a borrower misses several monthly payments?","Eventually the lender may foreclose and sell the property.","What happens if…? → hậu quả: foreclose."],
+   ["Could you explain what closing costs include?","They cover fees such as the appraisal, the loan origination fee and legal charges.","Could you explain what X include? → liệt kê các khoản."]]},
+ {id:"m4",title:"Central banking and the economy",
+  pairs:[["Why did the central bank raise interest rates last month?","To curb inflation, which has been well above its target.","Why…? → có thể trả lời bằng “To + V” (mục đích)."],
+   ["Could you explain what fiat money is?","It's currency that isn't backed by gold but is accepted because the law makes it legal tender.","Could you explain what X is? → định nghĩa “It's …”."],
+   ["How does deposit insurance help prevent bank runs?","Savers know their money is protected, so they have no reason to rush to withdraw it.","How does X help…? → cơ chế. Bank run ↔ rush to withdraw."],
+   ["Shouldn't the government bail out the failing bank?","Perhaps, but critics warn that rescues may encourage other banks to take hasty risks.","Shouldn't…? (gợi ý) → đồng ý một phần “Perhaps, but …”. Bail out ↔ rescues."],
+   ["What does the term stagflation refer to?","A situation in which prices keep rising while growth is weak and unemployment is high.","What does X refer to? → định nghĩa bằng cụm danh từ."],
+   ["Would an expansionary policy help the sluggish economy?","Yes, lower rates would make borrowing cheaper and encourage business investment.","Expansionary ↔ lower rates; sluggish economy cần kích thích."],
+   ["Why are housing starts called a leading indicator?","Because they tend to rise or fall before the rest of the economy does.","Leading indicator ↔ thay đổi trước nền kinh tế."]]},
+ {id:"m5",title:"Companies and markets",
+  pairs:[["Why did the two firms agree to a merger?","They believe that combining their operations will cut costs and strengthen their market position.","Merger ↔ combining operations."],
+   ["How will the company raise capital for its expansion?","It plans to issue new shares through an IPO next spring.","Raise capital ↔ issue shares / IPO."],
+   ["Would you like me to diversify your portfolio?","Yes, please. Spreading my money across stocks, bonds and real estate would reduce my risk.","Would you like me to…? → “Yes, please.” Diversify ↔ spreading money across."],
+   ["Why do exporters ask for a letter of credit?","It guarantees that the importer's bank will pay once the shipping documents are presented.","Letter of credit ↔ bank guarantee of payment against documents."],
+   ["What should a bank do to fight money laundering?","Monitor suspicious transfers and report them to the authorities.","What should X do…? → hành động (động từ nguyên mẫu)."],
+   ["Let's hedge against changes in the exchange rate.","Agreed. Forward contracts would protect our profit if the euro weakens.","Let's… (gợi ý) → “Agreed.” Hedge ↔ forward contracts."],
+   ["How do auditors decide whether a company is a going concern?","They check whether it has sufficient resources to keep operating for the foreseeable future.","Going concern ↔ continue operating."]]},
+];
+
+/* Trắc nghiệm định nghĩa (Review Topics): [câu hỏi, [A,B,C,D], đáp án đúng] */
+const MCQ = [
+ ["The primary mandate of a central bank is to keep inflation low and predictable so that the purchasing power of the currency does not erode rapidly. What is this goal called?",["Voting rights","Price stability","Acquisition","Conservative"],1],
+ ["A sustained increase in the general price level of goods and services in an economy over time is called ___.",["deflation","stagflation","inflation","elasticity"],2],
+ ["What is the money paid by a company to its shareholders from its profits?",["Dividend","Surplus","Retained profits","Capital"],0],
+ ["The process of gradually paying off a debt through regular payments of principal and interest is to ___ the loan.",["curb","amortize","indict","bail out"],1],
+ ["What do we call the money a borrower must pay before taking out a mortgage?",["Closing cost","Maintenance fee","Down payment","Principal"],2],
+ ["A ___ policy is implemented by a central bank to reduce the money supply and cool down an overheating economy.",["contractionary","sluggish","susceptible","hasty"],0],
+ ["Criminals send fake emails pretending to be a bank to trick customers into revealing their passwords. What type of financial crime is this?",["Money laundering","Phishing","Credit risk","Default"],1],
+ ["The first time a private company offers its shares to the public on a stock market is known as an ___.",["NSF","IPO","CPI","GNP"],1],
+ ["A bank faces the danger that borrowers will fail to make required principal and interest payments. Which risk is this?",["Operational risk","Credit risk","Market risk","Conduct risk"],1],
+ ["A general decline in prices for goods and services (a negative inflation rate) is ___.",["stagflation","deflation","elasticity","liberalization"],1],
+ ["What is the term for a period of economic decline characterized by reduced business activity?",["Inflation","Economic stability","Recession","Price stability"],2],
+ ["At the end of the month, the bank sends a document listing all deposits, withdrawals, fees and the closing balance. What is it?",["Account application form","Withdrawal form","Account statement","Balance sheet"],2],
+ ["An economy experiences high inflation, slow growth and high unemployment at the same time. What is this called?",["Deflation","Stagflation","Contraction","Downturn"],1],
+ ["Large numbers of depositors rush to withdraw their deposits at the same time out of fear that the bank will fail. What is happening?",["Bank run","Deposit insurance","Portfolio","Dividend"],0],
+ ["Which account allows customers to deposit and withdraw money at any time without notice, usually with little or no interest?",["Time deposit","Demand deposit","Certificate of deposit","Treasury bill"],1],
+ ["A long-term loan taken out to buy real estate, where the property serves as security, is called a ___.",["overdraft","mortgage","dividend","letter of credit"],1],
+ ["When a customer withdraws more than the available balance, the bank may charge an ___ fee.",["underwriting","amortization","overdraft","acquisition"],2],
+ ["Which institution mainly serves individual consumers and small businesses with savings accounts and personal loans?",["Central bank","Investment bank","Retail bank","Hedge fund"],2],
+ ["An institution that helps corporations raise capital by underwriting new securities and advises on mergers is a(n) ___.",["commercial bank","credit union","investment bank","retail bank"],2],
+ ["A non-profit cooperative owned by its members, who pool their savings to lend to one another, is a ___.",["credit union","central bank","brokerage firm","sovereign wealth fund"],0],
+ ["The minimum percentage of deposits a commercial bank must hold rather than lend out is the ___.",["discount rate","reserve requirement","exchange rate","profit margin"],1],
+ ["When a central bank buys government securities to inject liquidity and stimulate the economy, it pursues an ___ policy.",["expansionary","contractionary","deflationary","austere"],0],
+ ["Acting as the ___, the central bank provides emergency liquidity to banks facing temporary cash shortages.",["retail lender","underwriter","lender of last resort","institutional investor"],2],
+ ["A debt security that pays periodic coupon interest and repays the principal at maturity is a ___.",["common share","bond","mutual fund","derivative"],1],
+ ["Unlike bondholders, holders of ___ own an equity stake and typically have voting rights.",["debentures","treasury notes","common shares","certificates of deposit"],2],
+ ["When two companies of similar size combine into a single new entity, the transaction is a ___.",["merger","liquidation","spin-off","default"],0],
+ ["Which financial statement presents a company's assets, liabilities and shareholders' equity at a point in time?",["Income statement","Statement of cash flows","Balance sheet","Bank reconciliation statement"],2],
+ ["Cash from selling goods and cash paid to suppliers and employees are classified under ___ on the cash flow statement.",["financing activities","investing activities","operating activities","non-cash transactions"],2],
+ ["In international trade, a ___ is a guarantee from the importer's bank to pay the exporter once shipping documents are presented.",["bill of exchange","letter of credit","promissory note","standing order"],1],
+ ["The rate for converting one currency into another for delivery within two business days is the ___.",["forward rate","spot exchange rate","prime rate","coupon rate"],1],
+ ["The risk that a bank will not have enough cash to meet its short-term obligations is ___.",["liquidity risk","foreign exchange risk","strategic risk","inflation risk"],0],
+ ["___ is the illegal process of hiding the origin of criminal money through complex transfers.",["Insider trading","Phishing","Money laundering","Hedging"],2],
+];
+
+/* Mẹo làm bài của giáo viên cho từng dạng */
+const TIPS = {
+ reorder:["Tìm chủ ngữ trước: mảnh viết hoa chữ cái đầu thường là từ mở câu (The, A, Banks, Could…).","Mảnh có dấu chấm hoặc dấu hỏi là mảnh cuối câu.","Câu hỏi: trợ động từ đứng trước chủ ngữ – Could you…, How does…, Which documents do customers…","Ghép cụm cố định trước: apply for, comply with, prevent … from, refers to, is characterized by, to + V.","Đếm số mạo từ the / a trong đề: phải dùng hết, không thừa không thiếu."],
+ gap:["Đọc lướt cả đoạn để nắm chủ đề trước khi điền.","Xác định từ loại cần điền: sau a/an/the → danh từ; sau to / can / must → động từ nguyên mẫu; trước danh từ → tính từ.","Gạch từ trong hộp sau khi dùng. Đề có 3 từ thừa, nên đừng cố dùng hết.","Chú ý collocation: direct deposit / direct debit, raise capital, issue shares, pay closing costs.","Đọc lại câu hoàn chỉnh xem nghĩa có hợp lý không, nhất là với cặp dễ nhầm (contractionary ↔ expansionary)."],
+ reading:["Đọc câu hỏi trước, gạch từ khóa (tên riêng, số, thuật ngữ).","Tìm đoạn chứa từ khóa, đọc kỹ 1–2 câu quanh đó. Câu hỏi thường diễn đạt lại (paraphrase).","FALSE thường do: đảo nghĩa (before ↔ after), sai chủ thể (lender ↔ borrower), sai thuật ngữ (credit risk ↔ operational risk).","Cẩn thận với only / all / always / never: chỉ đúng khi bài cũng tuyệt đối như vậy.","Không dùng kiến thức ngoài. Chỉ dựa vào bài đọc."],
+ match:["Nhận diện chức năng câu: hỏi lý do (Why…?), cách làm (How…?), lời đề nghị (Would you like…? / Shall I…?), lời gợi ý (Perhaps we should… / Why don't we… / Let's…).","Lời đề nghị → Yes, please / Yes, …; lời gợi ý → Agreed / Good idea / I think it's worth considering.","How can we…? → By + V-ing. Why…? → Because… / To + V / V-ing … will …","Nối thuật ngữ với định nghĩa: appraisal ↔ estimate of market value; retain profits ↔ keeping earnings; cash budget ↔ receipts and payments.","Làm câu chắc chắn trước, loại dần đáp án đã dùng. Mỗi đáp án chỉ dùng MỘT lần."],
+ vocab:["Chọn “Số từ mỗi lượt”: Tất cả để học hết một lần (234 từ), hoặc 10–50 từ để chia nhỏ. Thẻ đến hạn ôn luôn được đưa vào trước.","Đọc to từ và câu ví dụ (bấm Nghe), rồi tự đặt một câu mới.","Học theo cặp đối lập: debit ↔ credit, fixed ↔ adjustable, leading ↔ lagging, inflation ↔ deflation, contractionary ↔ expansionary.","Thẻ “Chưa nhớ” sẽ quay lại ngay trong buổi. Thẻ “Nhớ rồi” giãn dần 1 → 2 → 4 → 8 → 16 ngày."],
+};
