@@ -1007,9 +1007,10 @@ const batchN = () => S.batch && S.batch !== 'all' ? +S.batch : Infinity;
 function fcBuild(mode) {
   const u = UI.vocab, d = dayNo(), pool = vocPool();
   let q;
-  if (mode === 'all') q = shuffle(pool);
+  const mix = u.tp === 'all' ? shuffle : x => x; // Tất cả topic: xáo trộn; chọn 1 topic: giữ thứ tự
+  if (mode === 'all') q = mix(pool);
   else if (mode === 'weak') q = shuffle(VOC.filter(v => S.v[v.term] && S.v[v.term].b <= 1 && S.v[v.term].ng));
-  else q = [...shuffle(pool.filter(v => S.v[v.term] && S.v[v.term].due <= d)), ...pool.filter(v => !S.v[v.term]).slice(0, batchN())];
+  else q = [...mix(pool.filter(v => S.v[v.term] && S.v[v.term].due <= d)), ...mix(pool.filter(v => !S.v[v.term])).slice(0, batchN())];
   u.fc = {q: q.map(v => v.term), flip: false, ok: 0, ng: 0, mode};
 }
 function fcHTML() {
