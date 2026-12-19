@@ -11,7 +11,7 @@ Web ôn thi môn Tiếng Anh chuyên ngành Tài chính – Ngân hàng (AVTCNH)
 - 234 thuật ngữ theo topic: thẻ ghi nhớ (ôn giãn cách), trắc nghiệm, danh sách tra cứu
 - Trắc nghiệm A–D (166 câu: Review Topics của lớp + 11 bộ theo topic)
 - Sắp xếp câu (90 câu), Điền từ vào đoạn văn (12 đoạn), Reading True/False (8 bài), Matching responses (5 bộ)
-- Thi thử 60 phút chấm điểm tự động, Sổ lỗi
+- Thi thử 70 phút chấm điểm tự động, Sổ lỗi
 
 ## Cấu trúc mã nguồn
 | File | Vai trò |
