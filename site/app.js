@@ -29,7 +29,7 @@ const VMAP = new Map(VOC.map(v => [v.term.toLowerCase(), v]));
 const TMAP = Object.fromEntries(TOPICS.map(t => [t.k, t]));
 
 const RG = [], REO = [];
-for (const l of REO_RAW.trim().split('\n')) {
+for (const l of (REO_RAW + '\n' + REO_RAW2).trim().split('\n')) {
   const s = l.trim(); if (!s) continue;
   if (s.startsWith('## ')) { const [k, t] = s.slice(3).split('|').map(x => x.trim()); RG.push({k, t, ids: []}); continue; }
   const g = RG[RG.length - 1], [c, a] = s.split(' // '), id = g.k + '-' + (g.ids.length + 1);
@@ -61,24 +61,73 @@ MATCH.forEach(x => IDX[x.id] = {type: 'match', x});
 const MCQSETS = [{id: 'q-rev', tp: null, title: 'Review Topics (đề ôn của lớp)', src: 'Đề ôn của lớp', qs: MCQ.map(([q, opts, ans]) => ({q, opts, ans}))}];
 {
   let cs = null;
-  for (const l of MCQ_RAW.trim().split('\n')) {
+  for (const l of (MCQ_RAW + '\n' + MCQ_RAW2).trim().split('\n')) {
     const s = l.trim(); if (!s) continue;
-    if (s.startsWith('## ')) { const [k, t] = s.slice(3).split('|').map(x => x.trim()); cs = {id: 'q-' + k, tp: k, title: (TMAP[k] ? TMAP[k].src + ' · ' : '') + t, src: 'GV soạn', qs: []}; MCQSETS.push(cs); continue; }
+    if (s.startsWith('## ')) { const [k, t, tp, src] = s.slice(3).split('|').map(x => x.trim()); cs = {id: 'q-' + k, tp: tp || k, title: (tp ? '' : TMAP[k] ? TMAP[k].src + ' · ' : '') + t, src: src || 'GV soạn', qs: []}; MCQSETS.push(cs); continue; }
     const [q, right, ...ds] = s.split('|').map(x => x.trim());
     const opts = sshuffle([right, ...ds], q); cs.qs.push({q, opts, ans: opts.indexOf(right)});
   }
 }
 MCQSETS.forEach(x => IDX[x.id] = {type: 'mcq', x});
+/* Xếp chữ cái: bộ của lớp + bộ tự tạo từ câu ví dụ của từng topic */
+const letters = s => s.toLowerCase().replace(/[^a-z]/g, '');
+function scramble(ans, seed) {
+  return ans.split(/\s+/).map((w, k) => {
+    const ch = [...letters(w)]; if (ch.length < 2 || new Set(ch).size < 2) return ch.join('').toUpperCase();
+    let out = ch, n = 0;
+    do out = sshuffle(ch, seed + '|' + k + '|' + n++); while (out.join('') === ch.join('') && n < 20);
+    return out.join('').toUpperCase();
+  }).join(' ');
+}
+const SPELLSETS = [];
+{
+  let cs = null;
+  for (const l of SPELL_RAW.trim().split('\n')) {
+    const s = l.trim(); if (!s) continue;
+    if (s.startsWith('## ')) { const [k, t] = s.slice(3).split('|').map(x => x.trim()); cs = {id: 'sp-' + k, title: t, src: 'Quiz của lớp', qs: []}; SPELLSETS.push(cs); continue; }
+    const [q, an] = s.split(' | '), ans = an.split('||').map(x => x.trim());
+    cs.qs.push({q: q.trim(), ans, mix: scramble(ans[0], q)});
+  }
+  for (const t of TOPICS) {
+    const qs = [];
+    for (const v of VOC.filter(v => v.tp === t.k && v.term !== v.term.toUpperCase() && letters(v.term).length > 3)) {
+      const base = v.term.replace(/^to /, '').replace(/ \(.*\)$/, '');
+      const m = v.ex.match(new RegExp('\\b' + base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(s|es|d|ed|ing)?\\b', 'i'));
+      if (!m) continue;
+      qs.push({q: v.ex.replace(m[0], '___'), ans: [m[0]], mix: scramble(m[0], v.term), vi: v.vi});
+    }
+    if (qs.length) SPELLSETS.push({id: 'sp-' + t.k, title: t.src + ' · ' + t.t, src: 'GV soạn từ câu ví dụ', qs});
+  }
+}
+SPELLSETS.forEach(x => IDX[x.id] = {type: 'spell', x});
+/* Tìm và sửa lỗi sai */
+const FIXSETS = [];
+{
+  let cs = null;
+  for (const l of FIX_RAW.trim().split('\n')) {
+    const s = l.trim(); if (!s) continue;
+    if (s.startsWith('## ')) { const [k, t] = s.slice(3).split('|').map(x => x.trim()); cs = {id: 'fx-' + k, title: t, src: k === 'f1' ? 'Đề lớp + GV soạn' : 'GV soạn', qs: []}; FIXSETS.push(cs); continue; }
+    const [q, an] = s.split(' | '), toks = [];
+    let wrong = -1;
+    for (const part of q.trim().split(/(\[[^\]]+\])/)) {
+      if (part.startsWith('[')) { wrong = toks.length; toks.push(part.slice(1, -1)); } else toks.push(...part.split(' ').filter(Boolean));
+    }
+    cs.qs.push({toks, wrong, fix: an.split('||').map(x => x.trim())});
+  }
+}
+FIXSETS.forEach(x => IDX[x.id] = {type: 'fix', x});
 
 const TYPES = {
   vocab: {name: 'Từ vựng', hash: 'vocab', c: 5},
   mcq: {name: 'Trắc nghiệm A–D', hash: 'mcq', c: 2, list: MCQSETS},
+  spell: {name: 'Xếp chữ cái', hash: 'spell', c: 3, list: SPELLSETS},
+  fix: {name: 'Sửa lỗi sai', hash: 'fix', c: 1, list: FIXSETS},
   reorder: {name: 'Sắp xếp câu', hash: 'reorder', c: 1, list: REO},
   gap: {name: 'Điền từ vào đoạn văn', hash: 'gapfill', c: 2, list: GAPS},
   reading: {name: 'Reading True/False', hash: 'reading', c: 3, list: READS},
   match: {name: 'Matching responses', hash: 'matching', c: 4, list: MATCH},
 };
-const SKILLS = ['mcq', 'reorder', 'gap', 'reading', 'match'];
+const SKILLS = ['mcq', 'spell', 'fix', 'reorder', 'gap', 'reading', 'match'];
 
 /* ---------- lưu tiến độ (chỉ trên trình duyệt này) ---------- */
 const DEF = () => ({v: {}, it: {}, sk: {}, mist: {}, exams: [], examDate: '', cur: null, log: {}});
@@ -106,8 +155,8 @@ function gradeWord(t, good) {
 const level = t => { const c = S.v[t]; if (!c) return ['Mới', '']; if (c.b >= 4) return ['Đã thuộc', 'ok']; if (c.b === 0) return ['Cần ôn', 'bad']; return ['Đang học · mức ' + c.b, '']; };
 
 /* ---------- trạng thái giao diện ---------- */
-const UI = {vocab: {tab: 'cards', tp: 'all', fc: null, qz: null, qm: 'en', q: ''}, reorder: null, mcq: null, gap: null, reading: null, match: null, confirm: false, lastGap: null};
-const ROUTES = [['home', 'Tổng quan'], ['vocab', 'Từ vựng'], ['mcq', 'Trắc nghiệm'], ['reorder', 'Sắp xếp câu'], ['gapfill', 'Điền từ'], ['reading', 'Reading T/F'], ['matching', 'Matching'], ['exam', 'Thi thử'], ['mistakes', 'Sổ lỗi']];
+const UI = {vocab: {tab: 'cards', tp: 'all', fc: null, qz: null, qm: 'en', q: ''}, reorder: null, mcq: null, spell: null, fix: null, gap: null, reading: null, match: null, confirm: false, lastGap: null};
+const ROUTES = [['home', 'Tổng quan'], ['vocab', 'Từ vựng'], ['mcq', 'Trắc nghiệm'], ['reorder', 'Sắp xếp câu'], ['spell', 'Xếp chữ'], ['fix', 'Sửa lỗi'], ['gapfill', 'Điền từ'], ['reading', 'Reading T/F'], ['matching', 'Matching'], ['exam', 'Thi thử'], ['mistakes', 'Sổ lỗi']];
 let cur = '', timer = 0;
 const rr = () => render(true);
 function render(keep) {
@@ -200,6 +249,7 @@ function compClick(e, getA, after) {
   const b = e.target.closest('[data-act]'); if (!b) return false;
   const {act, id} = b.dataset;
   if (act === 'pick' || act === 'unpick') { const a = getA(id), c = +b.dataset.c; if (act === 'pick') a.pick.push(c); else a.pick.splice(a.pick.indexOf(c), 1); after(); return true; }
+  if (act === 'fxw') { const a = getA(id), i = +b.dataset.i; a[i] = {...(a[i] || {}), w: +b.dataset.w}; after(); const f = document.getElementById(`fx-${id}-${i}`); if (f) f.focus({preventScroll: true}); return true; }
   if (act === 'mc') { getA(id)[+b.dataset.i] = +b.dataset.v; after(); return true; }
   if (act === 'tf') { getA(id)[+b.dataset.i] = b.dataset.v === '1'; after(); return true; }
   if (act === 'gchip') {
@@ -212,6 +262,8 @@ function compClick(e, getA, after) {
 }
 function compInput(e, getA, onSave) {
   const t = e.target;
+  if (t.dataset.sp) { const a = getA(t.dataset.sp); if (t.value.trim()) a[+t.dataset.i] = t.value; else delete a[+t.dataset.i]; return true; }
+  if (t.dataset.fx) { const a = getA(t.dataset.fx), i = +t.dataset.i; a[i] = {...(a[i] || {}), t: t.value}; return true; }
   if (t.dataset.g) { const a = getA(t.dataset.g); if (t.value.trim()) a[+t.dataset.i] = t.value; else delete a[+t.dataset.i]; const box = document.getElementById('box-' + t.dataset.g); if (box) box.outerHTML = boxHTML(IDX[t.dataset.g].x, a, false); onSave && onSave(); return true; }
   return false;
 }
@@ -260,7 +312,7 @@ function vHome(el) {
   <section class="hero">
     <div>
       <h1>Ôn thi English for Banking &amp; Finance</h1>
-      <p class="lead">${VOC.length} thuật ngữ theo topic, ${MCQSETS.reduce((s, x) => s + x.qs.length, 0)} câu trắc nghiệm A–D, ${REO.length} câu sắp xếp, ${GAPS.length} đoạn điền từ, ${READS.length} bài Reading, ${MATCH.length} bộ Matching và đề thi thử chấm điểm tự động.</p>
+      <p class="lead">${VOC.length} thuật ngữ theo topic, ${MCQSETS.reduce((s, x) => s + x.qs.length, 0)} câu trắc nghiệm A–D, ${SPELLSETS.reduce((s, x) => s + x.qs.length, 0)} câu xếp chữ, ${FIXSETS.reduce((s, x) => s + x.qs.length, 0)} câu sửa lỗi, ${REO.length} câu sắp xếp, ${GAPS.length} đoạn điền từ, ${READS.length} bài Reading, ${MATCH.length} bộ Matching và đề thi thử chấm điểm tự động.</p>
       <div class="count">
         ${days !== null ? `<div><div class="big">${days >= 0 ? days : 0}</div><div class="small">${days > 0 ? 'ngày nữa thi' : days === 0 ? 'Hôm nay thi, chúc bạn may mắn!' : 'đã qua ngày thi'}</div></div>` : ''}
         <label class="sel">Ngày thi <input type="date" id="exam-date" value="${esc(S.examDate)}"></label>
@@ -478,13 +530,37 @@ function htmlMcq(m, a, show, start = 1) {
     return `<li${st}><p class="qtext paper">${esc(q.q)}</p><div class="opts">${q.opts.map((o, j) => `<button data-act="mc" data-id="${m.id}" data-i="${i}" data-v="${j}" aria-pressed="${v === j}"${show ? ' disabled' : ''} class="${show && j === q.ans ? 'right' : show && j === v ? 'wrong' : ''}">${LET[j]}. ${esc(o)}</button>`).join('')}</div>${show ? `<p class="why"><b>${v === q.ans ? 'Đúng' : v === undefined ? 'Chưa làm' : 'Sai'}</b> · Đáp án ${LET[q.ans]}. ${esc(right)}${vm ? ` – ${esc(fullVi(vm))}` : ''}</p>` : ''}</li>`;
   }).join('')}</ol>`;
 }
+const spellOk = (q, v) => !!v && q.ans.some(x => letters(x) === letters(v));
+const gradeSpell = (m, a) => m.qs.filter((q, i) => spellOk(q, a[i])).length;
+function htmlSpell(m, a, show) {
+  return `<ol class="mq">${m.qs.map((q, i) => {
+    const v = a[i] || '', ok = spellOk(q, v);
+    const sent = esc(q.q).replace('___', `<span class="blank${show ? (ok ? ' ok' : ' bad') : ''}"><input id="sp-${m.id}-${i}" data-sp="${m.id}" data-i="${i}" value="${esc(v)}"${show ? ' disabled' : ''} autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Từ cần điền câu ${i + 1}"></span>`);
+    return `<li${show ? (ok ? ' class="ok"' : ' class="bad"') : ''}><div class="tiles" aria-label="Chữ cái bị xáo trộn">${q.mix.split(' ').map(w => `<span class="tw">${[...w].map(c => `<b>${c}</b>`).join('')}</span>`).join('')}</div><p class="qtext paper">${sent}</p>${show ? `<p class="why"><b>${ok ? 'Đúng' : v ? 'Sai' : 'Chưa làm'}</b> · Đáp án: <b>${esc(q.ans[0])}</b>${q.vi ? ` – ${esc(q.vi)}` : ''}</p>` : ''}</li>`;
+  }).join('')}</ol>`;
+}
+const fixOk = (q, v) => !!v && v.w === q.wrong && q.fix.some(x => norm(x) === norm(v.t));
+const gradeFix = (m, a) => m.qs.filter((q, i) => fixOk(q, a[i])).length;
+function htmlFix(m, a, show) {
+  return `<ol class="mq">${m.qs.map((q, i) => {
+    const v = a[i] || {}, ok = fixOk(q, v);
+    const toks = q.toks.map((t, j) => {
+      const cls = show ? (j === q.wrong ? ' wrongw' : j === v.w ? ' pickedbad' : '') : j === v.w ? ' picked' : '';
+      return `<button class="tok${cls}" data-act="fxw" data-id="${m.id}" data-i="${i}" data-w="${j}"${show ? ' disabled' : ''}>${esc(t)}</button>`;
+    }).join(' ');
+    const inp = v.w !== undefined || show ? `<label class="fxin">Sửa “${esc(q.toks[v.w] ?? '…')}” thành <input id="fx-${m.id}-${i}" data-fx="${m.id}" data-i="${i}" value="${esc(v.t || '')}"${show ? ' disabled' : ''} autocomplete="off" autocapitalize="off" spellcheck="false"></label>` : '<p class="muted small">Bấm vào từ/cụm từ bị sai.</p>';
+    return `<li${show ? (ok ? ' class="ok"' : ' class="bad"') : ''}><p class="qtext paper toks">${toks}</p>${inp}${show ? `<p class="why"><b>${ok ? 'Đúng' : 'Sai'}</b> · Lỗi sai: <b>${esc(q.toks[q.wrong])}</b> → sửa thành <b>${esc(q.fix.join(' / '))}</b>${!ok && v.w === q.wrong ? ' (bạn tìm đúng chỗ sai nhưng sửa chưa đúng)' : ''}</p>` : ''}</li>`;
+  }).join('')}</ol>`;
+}
 const PR = {
+  spell: {h1: 'Xếp chữ cái thành từ', list: SPELLSETS, html: htmlSpell, grade: (x, a) => [gradeSpell(x, a), x.qs.length], instr: 'Unscramble the letters to complete each sentence.', meta: x => `${x.qs.length} câu · ${x.src}`, help: 'Đọc câu để đoán từ, rồi gõ từ đúng vào chỗ trống. Không cần phân biệt hoa thường; từ có nhiều chữ thì cách nhau bằng dấu cách.'},
+  fix: {h1: 'Tìm và sửa lỗi sai', list: FIXSETS, html: htmlFix, grade: (x, a) => [gradeFix(x, a), x.qs.length], instr: 'Each sentence has ONE mistake. Find it and correct it.', meta: x => `${x.qs.length} câu · ${x.src}`, help: 'Bấm vào từ (hoặc cụm từ) sai, rồi gõ cách sửa đúng. Chỉ đúng khi chọn đúng chỗ sai VÀ sửa đúng.'},
   mcq: {h1: 'Trắc nghiệm từ vựng (A–D)', list: MCQSETS, html: htmlMcq, grade: (x, a) => [gradeMcq(x, a), x.qs.length], instr: 'Choose the best word from A, B, C and D.', meta: x => `${x.qs.length} câu · ${x.src}`, help: 'Bấm chọn một phương án cho mỗi câu, làm xong cả bộ rồi bấm Nộp để xem đáp án và nghĩa của từ.'},
   gap: {h1: 'Điền từ vào đoạn văn', list: GAPS, html: htmlGap, grade: (x, a) => [gradeGap(x, a), x.blanks.length], instr: 'Read the text and fill in the blanks with the correct words from the box. There are three extra words.', meta: x => `${x.blanks.length} chỗ trống · ${x.src}`, help: 'Bấm một từ trong hộp để điền vào chỗ trống đang chọn, hoặc gõ trực tiếp. Bấm lại từ đã dùng để gỡ ra.'},
   reading: {h1: 'Reading True / False', list: READS, html: htmlRead, grade: (x, a) => [gradeRead(x, a), x.qs.length], instr: 'Read the passage and decide if the statements are True (T) or False (F).', meta: x => `${x.qs.length} câu · GV soạn`, help: ''},
   match: {h1: 'Matching responses', list: MATCH, html: htmlMatch, grade: (x, a) => [gradeMatch(x, a), x.pairs.length], instr: 'Match each question, request, offer or suggestion (1–7) with the most appropriate response (A–G). Use each response ONCE only.', meta: x => `${x.pairs.length} cặp · ${x.fixed ? 'Đề ôn của lớp' : 'GV soạn'}`, help: ''},
 };
-const TIPKEY = {mcq: 'mcq', gap: 'gap', reading: 'reading', match: 'match'};
+const TIPKEY = {mcq: 'mcq', spell: 'spell', fix: 'fix', gap: 'gap', reading: 'reading', match: 'match'};
 function vPractice(el, type) {
   const c = PR[type], u = UI[type];
   if (!u) {
@@ -661,7 +737,7 @@ function vMist(el) {
   el.oninput = el.onchange = null;
 }
 
-const V = {home: vHome, vocab: vVocab, mcq: el => vPractice(el, 'mcq'), reorder: vReorder, gapfill: el => vPractice(el, 'gap'), reading: el => vPractice(el, 'reading'), matching: el => vPractice(el, 'match'), exam: vExam, mistakes: vMist};
+const V = {home: vHome, vocab: vVocab, mcq: el => vPractice(el, 'mcq'), spell: el => vPractice(el, 'spell'), fix: el => vPractice(el, 'fix'), reorder: vReorder, gapfill: el => vPractice(el, 'gap'), reading: el => vPractice(el, 'reading'), matching: el => vPractice(el, 'match'), exam: vExam, mistakes: vMist};
 addEventListener('resize', () => document.documentElement.style.setProperty('--hdr', $('header.top').offsetHeight + 'px'));
 render();
 }
