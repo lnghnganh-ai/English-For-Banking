@@ -599,12 +599,14 @@ function vPractice(el, type) {
 }
 
 /* ---------- THI THỬ ---------- */
-const EXAM_MIN = 70;
+const EXAM_MIN = 80;
 function newExam() {
   const pick = (arr, n) => arr.map(x => [x.id, (S.it[x.id]?.n || 0) + Math.random() * 1.5]).sort((a, b) => a[1] - b[1]).slice(0, n).map(x => x[0]);
   const reo = pick(REO, 8);
   const mcq = shuffle(MCQSETS.flatMap(s => s.qs.map((q, i) => [s.id, i]))).slice(0, 10);
-  S.cur = {start: Date.now(), dur: EXAM_MIN * 60, mcq, gap: pick(GAPS, 2), read: pick(READS, 2), match: pick(MATCH, 1)[0], reo, ans: {}, done: false};
+  const from = sets => shuffle(sets.flatMap(s => s.qs.map((q, i) => [s.id, i])));
+  const spell = from(SPELLSETS).slice(0, 5), fix = from(FIXSETS).slice(0, 5);
+  S.cur = {start: Date.now(), dur: EXAM_MIN * 60, mcq, spell, fix, gap: pick(GAPS, 2), read: pick(READS, 2), match: pick(MATCH, 1)[0], reo, ans: {}, done: false};
   reo.forEach(id => S.cur.ans[id] = newReoAns(IDX[id].x));
   UI.confirm = false; save();
 }
@@ -615,6 +617,14 @@ function examParts(c) {
   if (c.mcq) {
     const x = {id: 'xmcq', virtual: true, qs: c.mcq.map(([sid, i]) => IDX[sid].x.qs[i])};
     parts.push({k: 'mcq', name: 'Multiple choice', instr: PR.mcq.instr, items: [{x, s: 1}], html: (o, sh) => htmlMcq(o.x, A(o.x.id), sh, 1), grade: o => [gradeMcq(o.x, A(o.x.id)), o.x.qs.length]});
+  }
+  if (c.spell) {
+    const x = {id: 'xspell', virtual: true, qs: c.spell.map(([sid, i]) => IDX[sid].x.qs[i])};
+    parts.push({k: 'spell', name: 'Unscramble the letters', instr: PR.spell.instr, items: [{x, s: 1}], html: (o, sh) => htmlSpell(o.x, A(o.x.id), sh), grade: o => [gradeSpell(o.x, A(o.x.id)), o.x.qs.length]});
+  }
+  if (c.fix) {
+    const x = {id: 'xfix', virtual: true, qs: c.fix.map(([sid, i]) => IDX[sid].x.qs[i])};
+    parts.push({k: 'fix', name: 'Find and correct the mistake', instr: PR.fix.instr, items: [{x, s: 1}], html: (o, sh) => htmlFix(o.x, A(o.x.id), sh), grade: o => [gradeFix(o.x, A(o.x.id)), o.x.qs.length]});
   }
   const gp = c.gap.map(id => { const x = IDX[id].x, s = n; n += x.blanks.length; return {x, s}; });
   parts.push({k: 'gap', name: 'Fill in the blanks', instr: PR.gap.instr, items: gp, html: (o, sh) => htmlGap(o.x, A(o.x.id), sh, o.s), grade: o => [gradeGap(o.x, A(o.x.id)), o.x.blanks.length]});
@@ -629,6 +639,8 @@ function examParts(c) {
 function examProgress(c) {
   let done = 0, tot = 0;
   if (c.mcq) { tot += c.mcq.length; done += Object.keys(c.ans.xmcq || {}).length; }
+  if (c.spell) { tot += c.spell.length; done += Object.keys(c.ans.xspell || {}).length; }
+  if (c.fix) { tot += c.fix.length; done += Object.values(c.ans.xfix || {}).filter(v => v.w !== undefined && (v.t || '').trim()).length; }
   c.gap.forEach(id => { tot += IDX[id].x.blanks.length; done += Object.keys(c.ans[id] || {}).length; });
   c.read.forEach(id => { tot += IDX[id].x.qs.length; done += Object.keys(c.ans[id] || {}).length; });
   tot += IDX[c.match].x.pairs.length; done += Object.keys(c.ans[c.match] || {}).length;
@@ -657,10 +669,12 @@ function vExam(el) {
       <p class="note"><b>Giáo viên:</b> Làm như thi thật: tắt điện thoại, không mở mẹo, không tra từ. Hết giờ trang tự nộp bài. Đề được bốc ngẫu nhiên, ưu tiên các câu bạn chưa gặp, nên mỗi lần thi là một đề khác nhau.</p>
       <div class="panel stack"><h2>Cấu trúc đề</h2>
         <div class="prow"><span>Part 1 · Multiple choice</span><span class="muted small">Chọn từ đúng A–D, bốc từ các topic</span><b>10 câu</b></div>
-        <div class="prow"><span>Part 2 · Fill in the blanks</span><span class="muted small">2 đoạn văn, mỗi hộp từ có 3 từ thừa</span><b>~11 câu</b></div>
-        <div class="prow"><span>Part 3 · Reading T/F</span><span class="muted small">2 bài đọc × 5 câu</span><b>10 câu</b></div>
-        <div class="prow"><span>Part 4 · Matching</span><span class="muted small">7 câu hỏi – 7 câu trả lời</span><b>7 câu</b></div>
-        <div class="prow"><span>Part 5 · Reorder</span><span class="muted small">Sắp xếp thành câu hoặc câu hỏi</span><b>8 câu</b></div>
+        <div class="prow"><span>Part 2 · Unscramble</span><span class="muted small">Xếp chữ cái thành từ để hoàn thành câu</span><b>5 câu</b></div>
+        <div class="prow"><span>Part 3 · Error correction</span><span class="muted small">Tìm và sửa một lỗi sai trong mỗi câu</span><b>5 câu</b></div>
+        <div class="prow"><span>Part 4 · Fill in the blanks</span><span class="muted small">2 đoạn văn, mỗi hộp từ có 3 từ thừa</span><b>~11 câu</b></div>
+        <div class="prow"><span>Part 5 · Reading T/F</span><span class="muted small">2 bài đọc × 5 câu</span><b>10 câu</b></div>
+        <div class="prow"><span>Part 6 · Matching</span><span class="muted small">7 câu hỏi – 7 câu trả lời</span><b>7 câu</b></div>
+        <div class="prow"><span>Part 7 · Reorder</span><span class="muted small">Sắp xếp thành câu hoặc câu hỏi</span><b>8 câu</b></div>
         <p class="muted small">Mỗi câu 1 điểm, quy về thang 10.</p>
       </div>
       <div class="row">${startBtn}</div>${hist}</div>`;
