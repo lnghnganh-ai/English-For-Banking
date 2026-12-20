@@ -22,8 +22,9 @@ for (const l of VOC_RAW.trim().split('\n')) {
   const s = l.trim(); if (!s) continue;
   if (s.startsWith('## ')) { const [k, t, src] = s.slice(3).split('|').map(x => x.trim()); TOPICS.push({k, t, src}); continue; }
   const [term, vi, ex] = s.split('|').map(x => x.trim());
-  VOC.push({term, vi, ex, tp: TOPICS[TOPICS.length - 1].k});
+  VOC.push({term, vi, ex, full: ABBR[term] || '', tp: TOPICS[TOPICS.length - 1].k});
 }
+const fullVi = v => v.full ? `${v.full} – ${v.vi}` : v.vi;
 const VMAP = new Map(VOC.map(v => [v.term.toLowerCase(), v]));
 const TMAP = Object.fromEntries(TOPICS.map(t => [t.k, t]));
 
@@ -312,7 +313,7 @@ function fcHTML() {
     <div class="row between small"><span>Còn <b>${f.q.length}</b> thẻ · Nhớ ${f.ok} · Chưa nhớ ${f.ng}</span><span class="tag ${cls}">${lv}</span></div>
     <button class="card" data-act="flip" aria-label="Lật thẻ">
       <span class="tag">${esc(TMAP[v.tp].src)} · ${esc(TMAP[v.tp].t)}</span>
-      <span class="term">${esc(v.term)}</span>
+      <span class="term">${esc(v.term)}</span>${v.full ? `<span class="full">${esc(v.full)}</span>` : ''}
       ${f.flip ? `<span class="vi">${esc(v.vi)}</span><span class="ex">${esc(v.ex).replace(re, '<mark>$1</mark>')}</span>` : '<span class="muted small">Tự nhớ nghĩa trong đầu, rồi bấm để lật thẻ (phím cách)</span>'}
     </button>
     <div class="row" style="justify-content:center">${sayBtn(base)}
@@ -358,14 +359,14 @@ function qzHTML() {
     ${q.sub ? `<p class="muted small">${q.sub}</p>` : ''}
     <p class="qtext${q.paper ? ' paper' : ''}">${esc(q.text)}</p>
     <div class="opts">${q.opts.map((o, i) => `<button data-act="qzpick" data-i="${i}"${done ? ' disabled' : ''} class="${done && i === q.ans ? 'right' : done && i === z.pick ? 'wrong' : ''}">${LET[i]}. ${esc(o)}</button>`).join('')}</div>
-    ${done ? `<div class="row between"><p class="fb ${z.pick === q.ans ? 'good' : 'badc'}">${z.pick === q.ans ? 'Chính xác!' : 'Chưa đúng. Đáp án: ' + LET[q.ans] + '. ' + esc(q.opts[q.ans])}${q.term ? ` <span class="muted">· ${esc(q.term)}: ${esc(VMAP.get(q.term.toLowerCase()).vi)}</span>` : ''}</p><button class="primary" data-act="qznext">${z.i + 1 < z.qs.length ? 'Câu tiếp' : 'Xem kết quả'}</button></div>` : ''}
+    ${done ? `<div class="row between"><p class="fb ${z.pick === q.ans ? 'good' : 'badc'}">${z.pick === q.ans ? 'Chính xác!' : 'Chưa đúng. Đáp án: ' + LET[q.ans] + '. ' + esc(q.opts[q.ans])}${q.term ? ` <span class="muted">· ${esc(q.term)}: ${esc(fullVi(VMAP.get(q.term.toLowerCase())))}</span>` : ''}</p><button class="primary" data-act="qznext">${z.i + 1 < z.qs.length ? 'Câu tiếp' : 'Xem kết quả'}</button></div>` : ''}
   </div>`;
 }
 function rowsHTML() {
   const u = UI.vocab, q = norm(u.q);
-  const rows = vocPool().filter(v => !q || norm(v.term).includes(q) || v.vi.toLowerCase().includes(u.q.toLowerCase().trim()));
+  const rows = vocPool().filter(v => !q || norm(v.term).includes(q) || norm(v.full).includes(q) || v.vi.toLowerCase().includes(u.q.toLowerCase().trim()));
   if (!rows.length) return `<tr><td colspan="4" class="muted">Không tìm thấy từ nào.</td></tr>`;
-  return rows.map(v => { const [lv, c] = level(v.term); return `<tr><td data-l="Từ"><b>${esc(v.term)}</b> ${sayBtn(baseTerm(v.term))}</td><td data-l="Nghĩa">${esc(v.vi)}</td><td data-l="Ví dụ" class="ex">${esc(v.ex)}</td><td data-l="Mức"><span class="tag ${c}">${lv}</span></td></tr>`; }).join('');
+  return rows.map(v => { const [lv, c] = level(v.term); return `<tr><td data-l="Từ"><b>${esc(v.term)}</b> ${sayBtn(baseTerm(v.term))}${v.full ? `<br><span class="full">${esc(v.full)}</span>` : ''}</td><td data-l="Nghĩa">${esc(v.vi)}</td><td data-l="Ví dụ" class="ex">${esc(v.ex)}</td><td data-l="Mức"><span class="tag ${c}">${lv}</span></td></tr>`; }).join('');
 }
 function vVocab(el) {
   const u = UI.vocab;
@@ -398,7 +399,7 @@ function vVocab(el) {
     if (a === 'fcall') { fcBuild('all'); return rr(); }
     if (a === 'qzpick') {
       z.pick = +b.dataset.i; const q = z.qs[z.i], good = z.pick === q.ans;
-      if (good) z.ok++; else z.wrong.push(q.term ? `${q.term}: ${VMAP.get(q.term.toLowerCase()).vi}` : `${q.text} → ${q.opts[q.ans]}`);
+      if (good) z.ok++; else z.wrong.push(q.term ? `${q.term}: ${fullVi(VMAP.get(q.term.toLowerCase()))}` : `${q.text} → ${q.opts[q.ans]}`);
       if (q.term) gradeWord(q.term, good);
       rec('vocab', null, good ? 1 : 0, 1); return rr();
     }
@@ -474,7 +475,7 @@ function htmlMcq(m, a, show, start = 1) {
   return `<ol class="mq" start="${start}">${m.qs.map((q, i) => {
     const v = a[i], st = show ? (v === q.ans ? ' class="ok"' : ' class="bad"') : '';
     const right = q.opts[q.ans], vm = VMAP.get(right.toLowerCase().replace(/^(a|an) /, ''));
-    return `<li${st}><p class="qtext paper">${esc(q.q)}</p><div class="opts">${q.opts.map((o, j) => `<button data-act="mc" data-id="${m.id}" data-i="${i}" data-v="${j}" aria-pressed="${v === j}"${show ? ' disabled' : ''} class="${show && j === q.ans ? 'right' : show && j === v ? 'wrong' : ''}">${LET[j]}. ${esc(o)}</button>`).join('')}</div>${show ? `<p class="why"><b>${v === q.ans ? 'Đúng' : v === undefined ? 'Chưa làm' : 'Sai'}</b> · Đáp án ${LET[q.ans]}. ${esc(right)}${vm ? ` – ${esc(vm.vi)}` : ''}</p>` : ''}</li>`;
+    return `<li${st}><p class="qtext paper">${esc(q.q)}</p><div class="opts">${q.opts.map((o, j) => `<button data-act="mc" data-id="${m.id}" data-i="${i}" data-v="${j}" aria-pressed="${v === j}"${show ? ' disabled' : ''} class="${show && j === q.ans ? 'right' : show && j === v ? 'wrong' : ''}">${LET[j]}. ${esc(o)}</button>`).join('')}</div>${show ? `<p class="why"><b>${v === q.ans ? 'Đúng' : v === undefined ? 'Chưa làm' : 'Sai'}</b> · Đáp án ${LET[q.ans]}. ${esc(right)}${vm ? ` – ${esc(fullVi(vm))}` : ''}</p>` : ''}</li>`;
   }).join('')}</ol>`;
 }
 const PR = {

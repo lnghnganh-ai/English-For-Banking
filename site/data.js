@@ -47,7 +47,7 @@ transaction | giao dịch | Checking a balance and transferring money are bankin
 overdraft | thấu chi (chi vượt số dư) | The bank charges high fees for multiple overdrafts.
 returned check | séc bị trả lại (bounced check) | The bank sent back a returned check due to lack of funds.
 bounce | (séc) bị từ chối thanh toán | The cheque bounced because the account did not have enough money.
-NSF | không đủ số dư (non-sufficient funds) | His payment failed because of NSF.
+NSF | không đủ số dư | His payment failed because of NSF.
 personal loan | khoản vay cá nhân | She took out a personal loan to pay for her education.
 auto loan | khoản vay mua ô tô | Can you help me apply for an auto loan?
 term | kỳ hạn | The loan has a five-year term.
@@ -517,6 +517,22 @@ const MCQ = [
  ["The risk that a bank will not have enough cash to meet its short-term obligations is ___.",["liquidity risk","foreign exchange risk","strategic risk","inflation risk"],0],
  ["___ is the illegal process of hiding the origin of criminal money through complex transfers.",["Insider trading","Phishing","Money laundering","Hedging"],2],
 ];
+
+/* Tên đầy đủ tiếng Anh của các từ viết tắt */
+const ABBR = {
+ NSF: 'Non-Sufficient Funds',
+ IPO: 'Initial Public Offering',
+ GNP: 'Gross National Product',
+ GDP: 'Gross Domestic Product',
+ IMF: 'International Monetary Fund',
+ WTO: 'World Trade Organization',
+ NAFTA: 'North American Free Trade Agreement',
+ OPEC: 'Organization of the Petroleum Exporting Countries',
+ ASEAN: 'Association of Southeast Asian Nations',
+ EU: 'European Union',
+ CPI: 'Consumer Price Index',
+ G20: 'Group of Twenty',
+};
 
 /* Trắc nghiệm A–D do GV soạn theo mẫu Review Topics.
    Mỗi dòng: câu hỏi | ĐÁP ÁN ĐÚNG | phương án nhiễu | phương án nhiễu | phương án nhiễu
