@@ -18,6 +18,7 @@ Web ôn thi môn Tiếng Anh chuyên ngành Tài chính – Ngân hàng (AVTCNH)
 | File | Vai trò |
 |---|---|
 | `site/data.js` | Toàn bộ nội dung: từ vựng, câu sắp xếp, đoạn văn, bài đọc, matching, mẹo |
+| `site/vi.js` | Bản dịch tiếng Việt hiện dưới kết quả, mỗi khối `## khóa` có các dòng theo đúng thứ tự câu trong data.js (thêm câu mới thì thêm dòng dịch tương ứng) |
 | `site/app.js` | Giao diện và logic |
 | `site/index.html` | Khung trang và CSS |
 | `build.js` | Gộp 3 file trên thành `english-for-banking.html` |

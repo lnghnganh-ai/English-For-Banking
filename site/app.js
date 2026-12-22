@@ -27,6 +27,16 @@ for (const l of VOC_RAW.trim().split('\n')) {
 const fullVi = v => v.full ? `${v.full} – ${v.vi}` : v.vi;
 const VMAP = new Map(VOC.map(v => [v.term.toLowerCase(), v]));
 const TMAP = Object.fromEntries(TOPICS.map(t => [t.k, t]));
+/* Bản dịch tiếng Việt (vi.js): mỗi khối "## khóa" là danh sách dòng theo thứ tự câu */
+const VI = {};
+for (const [k, raw] of Object.entries(typeof VI_RAW === 'object' ? VI_RAW : {})) {
+  VI[k] = {}; let cur = null;
+  for (const l of raw.trim().split('\n')) { const s = l.trim(); if (!s) continue; if (s.startsWith('## ')) cur = VI[k][s.slice(3).trim()] = []; else if (cur) cur.push(s); }
+}
+const viMis = (what, n, m) => { if (n !== m) console.warn('Bản dịch lệch số câu:', what, n, '≠', m); };
+for (const t of TOPICS) { const L = VI.voc?.[t.k] || [], vs = VOC.filter(v => v.tp === t.k); viMis('voc ' + t.k, L.length, vs.length); vs.forEach((v, i) => v.tr = L[i] || ''); }
+function viP(s) { if (!s) return ''; const [t, why] = s.split(' — '); return `<p class="vtr"><b>Dịch:</b> ${esc(t)}${why ? `<br><b>Giải thích:</b> ${esc(why)}` : ''}</p>`; }
+const viBox = s => s ? `<div class="vtr-box"><h3>Bản dịch tiếng Việt</h3>${s.split(' ¶ ').map(p => `<p>${esc(p)}</p>`).join('')}</div>` : '';
 
 const RG = [], REO = [];
 for (const l of (REO_RAW + '\n' + REO_RAW2).trim().split('\n')) {
@@ -94,7 +104,7 @@ const SPELLSETS = [];
       const base = v.term.replace(/^to /, '').replace(/ \(.*\)$/, '');
       const m = v.ex.match(new RegExp('\\b' + base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(s|es|d|ed|ing)?\\b', 'i'));
       if (!m) continue;
-      qs.push({q: v.ex.replace(m[0], '___'), ans: [m[0]], mix: scramble(m[0], v.term), vi: v.vi});
+      qs.push({q: v.ex.replace(m[0], '___'), ans: [m[0]], mix: scramble(m[0], v.term), vi: v.vi, tr: v.tr});
     }
     if (qs.length) SPELLSETS.push({id: 'sp-' + t.k, title: t.src + ' · ' + t.t, src: 'GV soạn từ câu ví dụ', qs});
   }
@@ -116,6 +126,16 @@ const FIXSETS = [];
   }
 }
 FIXSETS.forEach(x => IDX[x.id] = {type: 'fix', x});
+{
+  for (const g of RG) { const L = VI.reo?.[g.k] || []; viMis('reo ' + g.k, L.length, g.ids.length); g.ids.forEach((id, i) => IDX[id].x.tr = L[i] || ''); }
+  const mv = {...VI.mcq, ...VI.mcq2};
+  for (const s of MCQSETS) { const L = mv[s.id.slice(2)] || []; viMis('mcq ' + s.id, L.length, s.qs.length); s.qs.forEach((q, i) => q.tr = L[i] || ''); }
+  for (const s of SPELLSETS) { const L = VI.spell?.[s.id.slice(3)]; if (L) { viMis('spell ' + s.id, L.length, s.qs.length); s.qs.forEach((q, i) => q.tr = L[i] || ''); } }
+  for (const s of FIXSETS) { const L = VI.fix?.[s.id.slice(3)] || []; viMis('fix ' + s.id, L.length, s.qs.length); s.qs.forEach((q, i) => q.tr = L[i] || ''); }
+  for (const g of GAPS) g.tr = VI.gap?.[g.id]?.[0] || '';
+  for (const x of READS) { const L = VI.read?.[x.id] || []; x.tr = L[0] || ''; x.trQ = L.slice(1); viMis('read ' + x.id, x.trQ.length, x.qs.length); }
+  for (const m of MATCH) { const L = VI.match?.[m.id] || []; m.tr = L.map(s => s.split(' || ')); viMis('match ' + m.id, L.length, m.pairs.length); }
+}
 
 const TYPES = {
   vocab: {name: 'Từ vựng', hash: 'vocab', c: 5},
@@ -196,7 +216,7 @@ function htmlReo(it, a, show, no) {
     ${no ? `<div class="head"><span class="qno">${no}.</span><span class="muted small">${esc(it.chunks.join(' / '))}</span></div>` : ''}
     <div class="line" aria-label="Câu bạn đang ghép">${a.pick.length ? a.pick.map(i => chip(i, true)).join('') : '<span class="muted small">Bấm lần lượt các mảnh bên dưới để ghép câu. Bấm vào mảnh đã chọn để bỏ ra.</span>'}</div>
     ${pool.length ? `<div class="pool">${pool.map(i => chip(i, false)).join('')}</div>` : ''}
-    ${show ? (ok ? `<p class="fb good">Chính xác: ${esc(reoText(it, a))}</p>` : `<p class="fb badc">Bạn ghép: ${esc(reoText(it, a) || '(chưa làm)')}</p>${bad >= a.pick.length ? `<p class="fb">Bạn chưa ghép hết các mảnh.</p>` : a.pick.length ? `<p class="fb">${bad > 0 ? `Đúng đến “${esc(it.chunks[a.pick[bad - 1]])}”, ` : ''}bắt đầu sai từ mảnh <b class="badw">“${esc(it.chunks[a.pick[bad]] ?? '')}”</b> (các mảnh tô đỏ).</p>` : ''}<p class="fb">Đáp án: <b>${esc(it.ans[0])}</b>${it.ans.length > 1 ? ` <span class="muted">(chấp nhận: ${esc(it.ans.slice(1).join(' / '))})</span>` : ''}</p>`) : ''}
+    ${show ? (ok ? `<p class="fb good">Chính xác: ${esc(reoText(it, a))}</p>` : `<p class="fb badc">Bạn ghép: ${esc(reoText(it, a) || '(chưa làm)')}</p>${bad >= a.pick.length ? `<p class="fb">Bạn chưa ghép hết các mảnh.</p>` : a.pick.length ? `<p class="fb">${bad > 0 ? `Đúng đến “${esc(it.chunks[a.pick[bad - 1]])}”, ` : ''}bắt đầu sai từ mảnh <b class="badw">“${esc(it.chunks[a.pick[bad]] ?? '')}”</b> (các mảnh tô đỏ).</p>` : ''}<p class="fb">Đáp án: <b>${esc(it.ans[0])}</b>${it.ans.length > 1 ? ` <span class="muted">(chấp nhận: ${esc(it.ans.slice(1).join(' / '))})</span>` : ''}</p>`) : ''}${show ? viP(it.tr) : ''}
   </div>`;
 }
 
@@ -211,7 +231,7 @@ function htmlGap(g, a, show, start = 1) {
     const i = k++, v = a[i] || '', ok = norm(v) === norm(w), n = start + i;
     return `<span class="blank${show ? (ok ? ' ok' : ' bad') : ''}"><span class="n">(${n})</span><input id="g-${g.id}-${i}" data-g="${g.id}" data-i="${i}" value="${esc(v)}"${show ? ' disabled' : ''} autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Chỗ trống ${n}">${show && !ok ? `<span class="ans">${w}</span>` : ''}</span>`;
   })}</p>`).join('');
-  return `<div class="stack">${boxHTML(g, a, show)}<article class="passage"><h3>${esc(g.title)}</h3>${body}</article></div>`;
+  return `<div class="stack">${boxHTML(g, a, show)}<article class="passage"><h3>${esc(g.title)}</h3>${body}</article>${show ? viBox(g.tr) : ''}</div>`;
 }
 function gapChip(g, w, a) {
   const keyW = norm(w);
@@ -227,10 +247,10 @@ function gapChip(g, w, a) {
 
 const gradeRead = (r, a) => r.qs.filter((q, i) => a[i] === q[1]).length;
 function htmlRead(r, a, show, start = 1) {
-  return `<div class="rd"><article class="passage"><h3>${esc(r.title)}</h3>${r.text.split('\n').map(p => `<p>${esc(p)}</p>`).join('')}</article>
+  return `<div class="rd"><article class="passage"><h3>${esc(r.title)}</h3>${r.text.split('\n').map(p => `<p>${esc(p)}</p>`).join('')}</article>${show ? viBox(r.tr) : ''}
   <ol class="tf" start="${start}">${r.qs.map(([q, ans, why], i) => {
     const v = a[i], st = show ? (v === ans ? ' class="ok"' : ' class="bad"') : '';
-    return `<li${st}><p>${esc(q)}</p><div class="tfb">${[[true, 'True'], [false, 'False']].map(([val, l]) => `<button data-act="tf" data-id="${r.id}" data-i="${i}" data-v="${val ? 1 : 0}" aria-pressed="${v === val}"${show ? ' disabled' : ''}${show && val === ans ? ' class="right"' : ''}>${l}</button>`).join('')}</div>${show ? `<p class="why"><b>${v === ans ? 'Đúng' : 'Sai'}</b> · Đáp án ${ans ? 'TRUE' : 'FALSE'}. ${esc(why)}</p>` : ''}</li>`;
+    return `<li${st}><p>${esc(q)}</p><div class="tfb">${[[true, 'True'], [false, 'False']].map(([val, l]) => `<button data-act="tf" data-id="${r.id}" data-i="${i}" data-v="${val ? 1 : 0}" aria-pressed="${v === val}"${show ? ' disabled' : ''}${show && val === ans ? ' class="right"' : ''}>${l}</button>`).join('')}</div>${show ? `<p class="why"><b>${v === ans ? 'Đúng' : 'Sai'}</b> · Đáp án ${ans ? 'TRUE' : 'FALSE'}. ${esc(why)}</p>${viP(r.trQ?.[i])}` : ''}</li>`;
   }).join('')}</ol></div>`;
 }
 
@@ -239,7 +259,7 @@ function htmlMatch(m, a, show, start = 1) {
   const used = new Set(Object.values(a));
   return `<div class="mt"><ol class="mq" start="${start}">${m.pairs.map(([q, , why], i) => {
     const right = m.order.indexOf(i), v = a[i], st = show ? (v === right ? ' class="ok"' : ' class="bad"') : '';
-    return `<li${st}><p>${esc(q)}</p><label class="pick">Chọn <select id="m-${m.id}-${i}" data-m="${m.id}" data-i="${i}"${show ? ' disabled' : ''}><option value="">–</option>${m.order.map((_, L) => `<option value="${L}"${v === L ? ' selected' : ''}>${LET[L]}</option>`).join('')}</select></label>${show ? `<p class="why"><b>${v === right ? 'Đúng' : 'Sai'}</b> · Đáp án ${LET[right]}. ${esc(why)}</p>` : ''}</li>`;
+    return `<li${st}><p>${esc(q)}</p><label class="pick">Chọn <select id="m-${m.id}-${i}" data-m="${m.id}" data-i="${i}"${show ? ' disabled' : ''}><option value="">–</option>${m.order.map((_, L) => `<option value="${L}"${v === L ? ' selected' : ''}>${LET[L]}</option>`).join('')}</select></label>${show ? `<p class="why"><b>${v === right ? 'Đúng' : 'Sai'}</b> · Đáp án ${LET[right]}. ${esc(why)}</p>${m.tr?.[i] ? `<p class="vtr"><b>Dịch:</b> ${esc(m.tr[i][0])}<br><b>→</b> ${esc(m.tr[i][1] || '')}</p>` : ''}` : ''}</li>`;
   }).join('')}</ol>
   <div class="mr"><h3>Responses</h3><ol class="letters">${m.order.map((pi, L) => `<li${used.has(L) ? ' class="used"' : ''}><b>${LET[L]}.</b> ${esc(m.pairs[pi][1])}</li>`).join('')}</ol></div></div>`;
 }
@@ -366,7 +386,7 @@ function fcHTML() {
     <button class="card" data-act="flip" aria-label="Lật thẻ">
       <span class="tag">${esc(TMAP[v.tp].src)} · ${esc(TMAP[v.tp].t)}</span>
       <span class="term">${esc(v.term)}</span>${v.full ? `<span class="full">${esc(v.full)}</span>` : ''}
-      ${f.flip ? `<span class="vi">${esc(v.vi)}</span><span class="ex">${esc(v.ex).replace(re, '<mark>$1</mark>')}</span>` : '<span class="muted small">Tự nhớ nghĩa trong đầu, rồi bấm để lật thẻ (phím cách)</span>'}
+      ${f.flip ? `<span class="vi">${esc(v.vi)}</span><span class="ex">${esc(v.ex).replace(re, '<mark>$1</mark>')}</span>${v.tr ? `<span class="extr">${esc(v.tr)}</span>` : ''}` : '<span class="muted small">Tự nhớ nghĩa trong đầu, rồi bấm để lật thẻ (phím cách)</span>'}
     </button>
     <div class="row" style="justify-content:center">${sayBtn(base)}
       ${f.flip ? `<button data-act="fcno">Chưa nhớ <span class="muted small">(1)</span></button><button class="primary" data-act="fcyes">Nhớ rồi <span class="small">(2)</span></button>` : `<button class="primary" data-act="flip">Lật thẻ</button>`}
@@ -377,7 +397,7 @@ function qzBuild() {
   let qs;
   if (m === 'def') {
     const all = MCQSETS.flatMap(s => s.qs.map(q => ({...q, tp: s.tp}))), p = all.filter(q => u.tp === 'all' || q.tp === u.tp);
-    qs = shuffle(p.length ? p : all).slice(0, batchN()).map(q => ({text: q.q, opts: q.opts, ans: q.ans, paper: true}));
+    qs = shuffle(p.length ? p : all).slice(0, batchN()).map(q => ({text: q.q, opts: q.opts, ans: q.ans, paper: true, tr: q.tr}));
   }
   else {
     let pool = vocPool(); const big = pool.length >= 6 ? pool : VOC;
@@ -391,7 +411,7 @@ function qzBuild() {
       }
       if (mm === 'en') return {text: v.term, sub: 'Nghĩa đúng là?', opts: opts.map(x => x.vi), ans, term: v.term};
       if (mm === 'vi') return {text: v.vi, sub: 'Thuật ngữ tiếng Anh là?', opts: opts.map(x => x.term), ans, term: v.term};
-      return {text, sub: 'Chọn từ điền vào chỗ trống', opts: opts.map(x => x.term), ans, term: v.term, paper: true};
+      return {text, sub: 'Chọn từ điền vào chỗ trống', opts: opts.map(x => x.term), ans, term: v.term, paper: true, tr: v.tr};
     });
   }
   u.qz = {qs, i: 0, pick: null, ok: 0, wrong: []};
@@ -411,7 +431,7 @@ function qzHTML() {
     ${q.sub ? `<p class="muted small">${q.sub}</p>` : ''}
     <p class="qtext${q.paper ? ' paper' : ''}">${esc(q.text)}</p>
     <div class="opts">${q.opts.map((o, i) => `<button data-act="qzpick" data-i="${i}"${done ? ' disabled' : ''} class="${done && i === q.ans ? 'right' : done && i === z.pick ? 'wrong' : ''}">${LET[i]}. ${esc(o)}</button>`).join('')}</div>
-    ${done ? `<div class="row between"><p class="fb ${z.pick === q.ans ? 'good' : 'badc'}">${z.pick === q.ans ? 'Chính xác!' : 'Chưa đúng. Đáp án: ' + LET[q.ans] + '. ' + esc(q.opts[q.ans])}${q.term ? ` <span class="muted">· ${esc(q.term)}: ${esc(fullVi(VMAP.get(q.term.toLowerCase())))}</span>` : ''}</p><button class="primary" data-act="qznext">${z.i + 1 < z.qs.length ? 'Câu tiếp' : 'Xem kết quả'}</button></div>` : ''}
+    ${done ? `<div class="row between"><p class="fb ${z.pick === q.ans ? 'good' : 'badc'}">${z.pick === q.ans ? 'Chính xác!' : 'Chưa đúng. Đáp án: ' + LET[q.ans] + '. ' + esc(q.opts[q.ans])}${q.term ? ` <span class="muted">· ${esc(q.term)}: ${esc(fullVi(VMAP.get(q.term.toLowerCase())))}</span>` : ''}</p><button class="primary" data-act="qznext">${z.i + 1 < z.qs.length ? 'Câu tiếp' : 'Xem kết quả'}</button></div>${viP(q.tr)}` : ''}
   </div>`;
 }
 function rowsHTML() {
@@ -527,7 +547,7 @@ function htmlMcq(m, a, show, start = 1) {
   return `<ol class="mq" start="${start}">${m.qs.map((q, i) => {
     const v = a[i], st = show ? (v === q.ans ? ' class="ok"' : ' class="bad"') : '';
     const right = q.opts[q.ans], vm = VMAP.get(right.toLowerCase().replace(/^(a|an) /, ''));
-    return `<li${st}><p class="qtext paper">${esc(q.q)}</p><div class="opts">${q.opts.map((o, j) => `<button data-act="mc" data-id="${m.id}" data-i="${i}" data-v="${j}" aria-pressed="${v === j}"${show ? ' disabled' : ''} class="${show && j === q.ans ? 'right' : show && j === v ? 'wrong' : ''}">${LET[j]}. ${esc(o)}</button>`).join('')}</div>${show ? `<p class="why"><b>${v === q.ans ? 'Đúng' : v === undefined ? 'Chưa làm' : 'Sai'}</b> · Đáp án ${LET[q.ans]}. ${esc(right)}${vm ? ` – ${esc(fullVi(vm))}` : ''}</p>` : ''}</li>`;
+    return `<li${st}><p class="qtext paper">${esc(q.q)}</p><div class="opts">${q.opts.map((o, j) => `<button data-act="mc" data-id="${m.id}" data-i="${i}" data-v="${j}" aria-pressed="${v === j}"${show ? ' disabled' : ''} class="${show && j === q.ans ? 'right' : show && j === v ? 'wrong' : ''}">${LET[j]}. ${esc(o)}</button>`).join('')}</div>${show ? `<p class="why"><b>${v === q.ans ? 'Đúng' : v === undefined ? 'Chưa làm' : 'Sai'}</b> · Đáp án ${LET[q.ans]}. ${esc(right)}${vm ? ` – ${esc(fullVi(vm))}` : ''}</p>${viP(q.tr)}` : ''}</li>`;
   }).join('')}</ol>`;
 }
 const spellOk = (q, v) => !!v && q.ans.some(x => letters(x) === letters(v));
@@ -536,7 +556,7 @@ function htmlSpell(m, a, show) {
   return `<ol class="mq">${m.qs.map((q, i) => {
     const v = a[i] || '', ok = spellOk(q, v);
     const sent = esc(q.q).replace('___', `<span class="blank${show ? (ok ? ' ok' : ' bad') : ''}"><input id="sp-${m.id}-${i}" data-sp="${m.id}" data-i="${i}" value="${esc(v)}"${show ? ' disabled' : ''} autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Từ cần điền câu ${i + 1}"></span>`);
-    return `<li${show ? (ok ? ' class="ok"' : ' class="bad"') : ''}><div class="tiles" aria-label="Chữ cái bị xáo trộn">${q.mix.split(' ').map(w => `<span class="tw">${[...w].map(c => `<b>${c}</b>`).join('')}</span>`).join('')}</div><p class="qtext paper">${sent}</p>${show ? `<p class="why"><b>${ok ? 'Đúng' : v ? 'Sai' : 'Chưa làm'}</b> · Đáp án: <b>${esc(q.ans[0])}</b>${q.vi ? ` – ${esc(q.vi)}` : ''}</p>` : ''}</li>`;
+    return `<li${show ? (ok ? ' class="ok"' : ' class="bad"') : ''}><div class="tiles" aria-label="Chữ cái bị xáo trộn">${q.mix.split(' ').map(w => `<span class="tw">${[...w].map(c => `<b>${c}</b>`).join('')}</span>`).join('')}</div><p class="qtext paper">${sent}</p>${show ? `<p class="why"><b>${ok ? 'Đúng' : v ? 'Sai' : 'Chưa làm'}</b> · Đáp án: <b>${esc(q.ans[0])}</b>${q.vi ? ` – ${esc(q.vi)}` : ''}</p>${viP(q.tr)}` : ''}</li>`;
   }).join('')}</ol>`;
 }
 const fixOk = (q, v) => !!v && v.w === q.wrong && q.fix.some(x => norm(x) === norm(v.t));
@@ -549,7 +569,7 @@ function htmlFix(m, a, show) {
       return `<button class="tok${cls}" data-act="fxw" data-id="${m.id}" data-i="${i}" data-w="${j}"${show ? ' disabled' : ''}>${esc(t)}</button>`;
     }).join(' ');
     const inp = v.w !== undefined || show ? `<label class="fxin">Sửa “${esc(q.toks[v.w] ?? '…')}” thành <input id="fx-${m.id}-${i}" data-fx="${m.id}" data-i="${i}" value="${esc(v.t || '')}"${show ? ' disabled' : ''} autocomplete="off" autocapitalize="off" spellcheck="false"></label>` : '<p class="muted small">Bấm vào từ/cụm từ bị sai.</p>';
-    return `<li${show ? (ok ? ' class="ok"' : ' class="bad"') : ''}><p class="qtext paper toks">${toks}</p>${inp}${show ? `<p class="why"><b>${ok ? 'Đúng' : 'Sai'}</b> · Lỗi sai: <b>${esc(q.toks[q.wrong])}</b> → sửa thành <b>${esc(q.fix.join(' / '))}</b>${!ok && v.w === q.wrong ? ' (bạn tìm đúng chỗ sai nhưng sửa chưa đúng)' : ''}</p>` : ''}</li>`;
+    return `<li${show ? (ok ? ' class="ok"' : ' class="bad"') : ''}><p class="qtext paper toks">${toks}</p>${inp}${show ? `<p class="why"><b>${ok ? 'Đúng' : 'Sai'}</b> · Lỗi sai: <b>${esc(q.toks[q.wrong])}</b> → sửa thành <b>${esc(q.fix.join(' / '))}</b>${!ok && v.w === q.wrong ? ' (bạn tìm đúng chỗ sai nhưng sửa chưa đúng)' : ''}</p>${viP(q.tr)}` : ''}</li>`;
   }).join('')}</ol>`;
 }
 const PR = {
