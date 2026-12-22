@@ -2779,14 +2779,12 @@ function vPractice(el, type) {
 }
 
 /* ---------- THI THỬ ---------- */
-const EXAM_MIN = 80;
+const EXAM_MIN = 70;
 function newExam() {
   const pick = (arr, n) => arr.map(x => [x.id, (S.it[x.id]?.n || 0) + Math.random() * 1.5]).sort((a, b) => a[1] - b[1]).slice(0, n).map(x => x[0]);
   const reo = pick(REO, 8);
   const mcq = shuffle(MCQSETS.flatMap(s => s.qs.map((q, i) => [s.id, i]))).slice(0, 10);
-  const from = sets => shuffle(sets.flatMap(s => s.qs.map((q, i) => [s.id, i])));
-  const spell = from(SPELLSETS).slice(0, 5), fix = from(FIXSETS).slice(0, 5);
-  S.cur = {start: Date.now(), dur: EXAM_MIN * 60, mcq, spell, fix, gap: pick(GAPS, 2), read: pick(READS, 2), match: pick(MATCH, 1)[0], reo, ans: {}, done: false};
+  S.cur = {start: Date.now(), dur: EXAM_MIN * 60, mcq, gap: pick(GAPS, 2), read: pick(READS, 2), match: pick(MATCH, 1)[0], reo, ans: {}, done: false};
   reo.forEach(id => S.cur.ans[id] = newReoAns(IDX[id].x));
   UI.confirm = false; save();
 }
@@ -2849,12 +2847,10 @@ function vExam(el) {
       <p class="note"><b>Giáo viên:</b> Làm như thi thật: tắt điện thoại, không mở mẹo, không tra từ. Hết giờ trang tự nộp bài. Đề được bốc ngẫu nhiên, ưu tiên các câu bạn chưa gặp, nên mỗi lần thi là một đề khác nhau.</p>
       <div class="panel stack"><h2>Cấu trúc đề</h2>
         <div class="prow"><span>Part 1 · Multiple choice</span><span class="muted small">Chọn từ đúng A–D, bốc từ các topic</span><b>10 câu</b></div>
-        <div class="prow"><span>Part 2 · Unscramble</span><span class="muted small">Xếp chữ cái thành từ để hoàn thành câu</span><b>5 câu</b></div>
-        <div class="prow"><span>Part 3 · Error correction</span><span class="muted small">Tìm và sửa một lỗi sai trong mỗi câu</span><b>5 câu</b></div>
-        <div class="prow"><span>Part 4 · Fill in the blanks</span><span class="muted small">2 đoạn văn, mỗi hộp từ có 3 từ thừa</span><b>~11 câu</b></div>
-        <div class="prow"><span>Part 5 · Reading T/F</span><span class="muted small">2 bài đọc × 5 câu</span><b>10 câu</b></div>
-        <div class="prow"><span>Part 6 · Matching</span><span class="muted small">7 câu hỏi – 7 câu trả lời</span><b>7 câu</b></div>
-        <div class="prow"><span>Part 7 · Reorder</span><span class="muted small">Sắp xếp thành câu hoặc câu hỏi</span><b>8 câu</b></div>
+        <div class="prow"><span>Part 2 · Fill in the blanks</span><span class="muted small">2 đoạn văn, mỗi hộp từ có 3 từ thừa</span><b>~11 câu</b></div>
+        <div class="prow"><span>Part 3 · Reading T/F</span><span class="muted small">2 bài đọc × 5 câu</span><b>10 câu</b></div>
+        <div class="prow"><span>Part 4 · Matching</span><span class="muted small">7 câu hỏi – 7 câu trả lời</span><b>7 câu</b></div>
+        <div class="prow"><span>Part 5 · Reorder</span><span class="muted small">Sắp xếp thành câu hoặc câu hỏi</span><b>8 câu</b></div>
         <p class="muted small">Mỗi câu 1 điểm, quy về thang 10.</p>
       </div>
       <div class="row">${startBtn}</div>${hist}</div>`;
